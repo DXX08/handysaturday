@@ -473,7 +473,7 @@
     // Configuração principal
     const DEPOSIT_AMOUNT = 25;
     const WHATSAPP_BUSINESS_NUMBER = '351914176666';
-    const ADMIN_PIN = '1234';
+    const ADMIN_PIN = '0000';
     const STORAGE_KEY_AVAILABILITY = 'pombal_sabado_v2_availability';
     const STORAGE_KEY_LANG = 'pombal_sabado_lang';
 
@@ -1173,7 +1173,7 @@
       document.body.removeChild(temp);
     }
 
-    function getUpcomingSaturdays(count = 4) {
+    function getUpcomingSaturdays(count = 6) {
       const list = [];
       const now = new Date();
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1283,7 +1283,7 @@
 
     function renderSaturdays() {
       const dict = t();
-      const sats = getUpcomingSaturdays(4);
+      const sats = getUpcomingSaturdays(6);
       const currentSat = sats.find((s) => s.iso === selectedSaturdayIso) || sats[0];
       selectedSaturdayIso = currentSat.iso;
       selectedSaturday = currentSat.full;
@@ -1543,7 +1543,7 @@
       }
       document.getElementById('adminPinScreen').classList.add('hidden');
       document.getElementById('adminPanelScreen').classList.remove('hidden');
-      const sats = getUpcomingSaturdays(4);
+      const sats = getUpcomingSaturdays(6);
       document.getElementById('adminSaturdaySelect').innerHTML = sats.map((s) =>
         `<option value="${s.iso}" ${s.iso === selectedSaturdayIso ? 'selected' : ''}>${s.full}</option>`
       ).join('');
