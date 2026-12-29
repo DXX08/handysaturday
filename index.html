@@ -643,7 +643,8 @@
           'mont-3': { name: 'Troca de fechadura ou puxador de porta', desc: 'Substituição e ajuste final.' }
         },
         waBookingTitle: (ref) => `Olá! Quero confirmar uma reserva de sábado (${ref}).`,
-        waPaymentTitle: (ref, deposit) => `Olá! Já fiz a transferência MB Way do sinal de ${deposit} € para a reserva ${ref}.`,
+        waPaymentTitle: (ref, deposit) => `Olá! Confirmo que já efetuei o pagamento do sinal de ${deposit} € via MB Way (Ref: ${ref}).`,
+        waPaymentThanks: 'Obrigado! Aguardo a confirmação final.',
         waLabels: {
           date: '📅 Data',
           time: '⏰ Horário',
@@ -766,7 +767,8 @@
           'mont-3': { name: 'Door lock or handle replacement', desc: 'Swap and final adjustment.' }
         },
         waBookingTitle: (ref) => `Hello! I would like to confirm a Saturday booking (${ref}).`,
-        waPaymentTitle: (ref, deposit) => `Hello! I have already sent the €${deposit} MB Way deposit for booking ${ref}.`,
+        waPaymentTitle: (ref, deposit) => `Hello! I confirm that I have paid the €${deposit} deposit via MB Way (Ref: ${ref}).`,
+        waPaymentThanks: 'Thank you! Looking forward to your final confirmation.',
         waLabels: {
           date: '📅 Date',
           time: '⏰ Time',
@@ -889,7 +891,8 @@
           'mont-3': { name: 'Remplacement serrure ou poignée de porte', desc: 'Remplacement et réglage final.' }
         },
         waBookingTitle: (ref) => `Bonjour ! Je souhaite confirmer une réservation du samedi (${ref}).`,
-        waPaymentTitle: (ref, deposit) => `Bonjour ! J'ai effectué le virement MB Way de l'acompte de ${deposit} € pour la réservation ${ref}.`,
+        waPaymentTitle: (ref, deposit) => `Bonjour ! Je confirme avoir effectué le paiement de l'acompte de ${deposit} € par MB Way (Réf : ${ref}).`,
+        waPaymentThanks: 'Merci ! Dans l\'attente de votre confirmation finale.',
         waLabels: {
           date: '📅 Date',
           time: '⏰ Horaire',
@@ -1012,7 +1015,8 @@
           'mont-3': { name: 'Türschloss oder Griff tauschen', desc: 'Austausch und Feineinstellung.' }
         },
         waBookingTitle: (ref) => `Hallo! Ich möchte einen Samstagstermin bestätigen (${ref}).`,
-        waPaymentTitle: (ref, deposit) => `Hallo! Ich habe die MB Way Anzahlung von ${deposit} € für die Buchung ${ref} überwiesen.`,
+        waPaymentTitle: (ref, deposit) => `Hallo! Ich bestätige, dass ich die Anzahlung von ${deposit} € per MB Way bezahlt habe (Ref: ${ref}).`,
+        waPaymentThanks: 'Vielen Dank! Ich freue mich auf die endgültige Bestätigung.',
         waLabels: {
           date: '📅 Datum',
           time: '⏰ Uhrzeit',
@@ -1509,12 +1513,11 @@
       const waPaymentMsg = [
         dict.waPaymentTitle(currentRefCode, DEPOSIT_AMOUNT),
         '',
+        `${wl.name}: ${name}`,
         `${wl.date}: ${selectedSaturday}`,
         `${wl.time}: ${selectedSlot}`,
-        `${wl.name}: ${name}`,
-        `${wl.phone}: ${phone}`,
-        `${wl.total}: ${total} €`,
-        `${wl.remaining}: ${remaining} €`
+        '',
+        dict.waPaymentThanks
       ].join('\n');
 
       document.getElementById('whatsappConfirmPaymentBtn').setAttribute(
