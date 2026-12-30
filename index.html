@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Serviços Rápidos de Sábado • Pombal</title>
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -54,13 +54,13 @@
 </head>
 <body class="text-slate-800 antialiased pb-28 lg:pb-12">
 
-  <!-- Toast de Notificação (Centrado no telemóvel para nunca cortar) -->
+  <!-- Toast de Notificação -->
   <div id="toast" class="hidden fixed top-4 left-4 right-4 mx-auto max-w-sm z-50 px-4 py-3 rounded-xl shadow-2xl text-sm font-medium flex items-center justify-center gap-2 text-center animate-fade-in"></div>
 
   <!-- Cabeçalho Moderno -->
   <header class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white border-b border-slate-800/80 shadow-lg">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
-      <!-- Linha superior: Localização à esquerda + Seletor de Idioma no canto superior direito -->
+      <!-- Linha superior: Localização + Seletor de Idioma -->
       <div class="flex items-center justify-between gap-3 mb-4">
         <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-[11px] font-bold uppercase tracking-wider shrink-0">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -88,7 +88,7 @@
           </p>
         </div>
 
-        <!-- WhatsApp -->
+        <!-- Botão Dúvidas WhatsApp -->
         <div class="shrink-0">
           <a id="headerWhatsappBtn" href="https://wa.me/351914176666?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20um%20servi%C3%A7o%20de%20s%C3%A1bado."
              target="_blank" rel="noopener noreferrer"
@@ -133,7 +133,7 @@
           <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="servicesGrid"></div>
         </section>
 
-        <!-- Passo 2: Deslocação -->
+        <!-- Passo 2: Zona de Deslocação -->
         <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5">
           <div class="mb-4">
             <span class="text-xs font-bold text-amber-600 uppercase tracking-wider" data-i18n="step2Label">Passo 2</span>
@@ -150,13 +150,13 @@
           </div>
 
           <form id="bookingForm" class="space-y-5" novalidate>
-            <!-- Sábados -->
+            <!-- Sábados (próximos 6) -->
             <div>
               <div class="flex items-center justify-between mb-2">
                 <label class="text-sm font-bold text-slate-800" data-i18n="saturdayLabel">Sábado</label>
                 <span id="availabilityBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700"></span>
               </div>
-              <div id="saturdayOptions" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+              <div id="saturdayOptions" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
             </div>
 
             <!-- Faixas Horárias (de hora a hora) -->
@@ -176,18 +176,18 @@
             <!-- Opção de Material -->
             <div>
               <label class="block text-sm font-bold text-slate-800 mb-2" data-i18n="materialLabel">Material para o serviço</label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="materialOptions">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <label class="flex items-start gap-2.5 p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50/60 cursor-pointer has-[:checked]:border-slate-900 has-[:checked]:bg-slate-100 transition">
                   <input type="radio" name="materialOption" value="own" checked class="mt-0.5 accent-slate-900" />
                   <span class="text-xs sm:text-sm">
-                    <strong class="block text-slate-900" data-i18n="materialOwnTitle">Já tem o material</strong>
+                    <strong class="block text-slate-900" data-i18n="materialOwnTitle">Já tenho o material</strong>
                     <span class="text-slate-500" data-i18n="materialOwnDesc">Sem custo adicional.</span>
                   </span>
                 </label>
                 <label class="flex items-start gap-2.5 p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50/60 cursor-pointer has-[:checked]:border-slate-900 has-[:checked]:bg-slate-100 transition">
                   <input type="radio" name="materialOption" value="supply" class="mt-0.5 accent-slate-900" />
                   <span class="text-xs sm:text-sm">
-                    <strong class="block text-slate-900" data-i18n="materialSupplyTitle">Prefere que forneça</strong>
+                    <strong class="block text-slate-900" data-i18n="materialSupplyTitle">Preciso que compre material</strong>
                     <span class="text-slate-500" data-i18n="materialSupplyDesc">Orçamentado à parte via WhatsApp.</span>
                   </span>
                 </label>
@@ -209,7 +209,7 @@
             </div>
 
             <div>
-              <label for="clientAddress" class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="addressLabel">Morada / Localidade *</label>
+              <label for="clientAddress" class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="addressLabel">Localidade / Morada *</label>
               <input type="text" id="clientAddress" required placeholder="Rua, nº e localidade (ex.: Pombal)"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 outline-none text-sm transition bg-white" />
             </div>
@@ -280,9 +280,10 @@
       </aside>
     </div>
 
-    <!-- Vista de Confirmação (Fluxo Limpo em 2 Passos) -->
+    <!-- Vista de Confirmação (Fluxo de 2 Passos + Bloqueio Progressivo) -->
     <div id="confirmationView" class="hidden max-w-2xl mx-auto animate-fade-in">
       <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+        <!-- Cabeçalho Âmbar com ícone de relógio -->
         <div class="bg-gradient-to-br from-amber-500 to-orange-600 text-white px-6 py-6 text-center">
           <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2.5">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -300,7 +301,7 @@
         </div>
 
         <div class="p-6 space-y-5">
-          <!-- Passo 1: Confirmar disponibilidade por WhatsApp -->
+          <!-- Card 1: Confirmar disponibilidade por WhatsApp -->
           <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-3">
             <div class="flex items-start gap-3">
               <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
@@ -320,71 +321,88 @@
             </a>
           </div>
 
-          <!-- Passo 2: MB Way -->
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
-                <div class="space-y-0.5">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h3 class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="confStep2Title">Transferir sinal de 25 €</h3>
-                    <span class="bg-red-600 text-white font-black text-[10px] px-1.5 py-0.5 rounded tracking-wider">MB WAY</span>
-                  </div>
-                  <p class="text-xs text-slate-600" data-i18n-html="confStep2Desc">
-                    Apenas <strong>após confirmação</strong> da hora pelo WhatsApp.
-                  </p>
-                </div>
-              </div>
-              <span class="text-base sm:text-lg font-extrabold text-slate-900 shrink-0">25,00 €</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-              <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
-                <div>
-                  <span class="text-[11px] text-slate-400 uppercase font-semibold block" data-i18n="mbwayPhoneLabel">Telemóvel MB Way</span>
-                  <span class="font-mono font-bold text-slate-900">914 176 666</span>
-                </div>
-                <button type="button" onclick="copyMbwayPhone()"
-                  class="text-xs font-semibold text-amber-800 hover:bg-amber-100 px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 transition" data-i18n="copyBtn">
-                  Copiar
-                </button>
-              </div>
-              <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
-                <div>
-                  <span class="text-[11px] text-slate-400 uppercase font-semibold block" data-i18n="mbwayRefLabel">Referência</span>
-                  <span class="font-mono font-bold text-slate-900" id="mbwayRef">PMB-0000</span>
-                </div>
-                <button type="button" onclick="copyRef()"
-                  class="text-xs font-semibold text-amber-800 hover:bg-amber-100 px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 transition" data-i18n="copyBtn">
-                  Copiar
-                </button>
-              </div>
-            </div>
-
-            <!-- Botão de confirmação de pagamento logo abaixo dos dados MB Way -->
-            <a id="whatsappConfirmPaymentBtn" href="https://wa.me/351914176666" target="_blank" rel="noopener noreferrer"
-              class="w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2 text-center mt-1">
-              <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.29z"/>
+          <!-- Card 2: Transferir sinal de 25 € (MB WAY) com Bloqueio Progressivo -->
+          <div id="confStep2Card" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3 transition-all duration-300">
+            <!-- Aviso de bloqueio (visível até clicar no Card 1) -->
+            <div id="step2LockBanner" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold">
+              <svg class="w-4 h-4 text-amber-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
               </svg>
-              <span data-i18n="confirmPaymentBtn">Confirmar Pagamento e Reservar</span>
-            </a>
+              <span data-i18n="step2LockBanner">Disponível após enviar o pedido por WhatsApp (Passo 1)</span>
+            </div>
+
+            <div id="step2InnerContent" class="space-y-3 opacity-50 pointer-events-none select-none transition-opacity duration-300">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <div class="space-y-0.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="confStep2Title">Transferir sinal de 25 €</h3>
+                      <span class="bg-red-600 text-white font-black text-[10px] px-1.5 py-0.5 rounded tracking-wider">MB WAY</span>
+                    </div>
+                    <p class="text-xs text-slate-600" data-i18n-html="confStep2Desc">
+                      Apenas <strong>após confirmação</strong> da hora pelo WhatsApp.
+                    </p>
+                  </div>
+                </div>
+                <span class="text-base sm:text-lg font-extrabold text-slate-900 shrink-0">25,00 €</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] text-slate-400 uppercase font-semibold block" data-i18n="mbwayPhoneLabel">Telemóvel MB Way</span>
+                    <span class="font-mono font-bold text-slate-900">914 176 666</span>
+                  </div>
+                  <button type="button" onclick="copyMbwayPhone()"
+                    class="text-xs font-semibold text-amber-800 hover:bg-amber-100 px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 transition" data-i18n="copyBtn">
+                    Copiar
+                  </button>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] text-slate-400 uppercase font-semibold block" data-i18n="mbwayRefLabel">Referência</span>
+                    <span class="font-mono font-bold text-slate-900" id="mbwayRef">PMB-0000</span>
+                  </div>
+                  <button type="button" onclick="copyRef()"
+                    class="text-xs font-semibold text-amber-800 hover:bg-amber-100 px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 transition" data-i18n="copyBtn">
+                    Copiar
+                  </button>
+                </div>
+              </div>
+
+              <!-- Checkbox obrigatória antes de confirmar o pagamento -->
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400 transition">
+                <input type="checkbox" id="confirmAvailabilityCheckbox" onchange="updateStep2State()" class="mt-0.5 w-4 h-4 accent-amber-500 rounded shrink-0" />
+                <span class="text-xs font-semibold text-slate-800 leading-snug" data-i18n="confirmAvailabilityCheckboxLabel">
+                  Já recebi confirmação de disponibilidade por WhatsApp
+                </span>
+              </label>
+
+              <!-- Botão de confirmação de pagamento imediatamente abaixo da checkbox -->
+              <a id="whatsappConfirmPaymentBtn" href="https://wa.me/351914176666" target="_blank" rel="noopener noreferrer"
+                aria-disabled="true"
+                class="w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2 text-center mt-1 opacity-50 pointer-events-none">
+                <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.29z"/>
+                </svg>
+                <span data-i18n="confirmPaymentBtn">Confirmar Pagamento e Reservar</span>
+              </a>
+            </div>
           </div>
 
-          <!-- Resumo -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2.5 text-sm text-slate-600">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <p><strong class="text-slate-900" data-i18n="confClientLabel">Cliente:</strong> <span id="confName"></span></p>
-              <p><strong class="text-slate-900" data-i18n="confPhoneLabel">Telemóvel:</strong> <span id="confPhone"></span></p>
-              <p><strong class="text-slate-900" data-i18n="confDateLabel">Data:</strong> <span id="confDate"></span></p>
-              <p><strong class="text-slate-900" data-i18n="confSlotLabel">Horário:</strong> <span id="confSlot"></span></p>
-              <p class="sm:col-span-2"><strong class="text-slate-900" data-i18n="confAddressLabel">Local:</strong> <span id="confAddress"></span></p>
-              <p class="sm:col-span-2"><strong class="text-slate-900" data-i18n="confMaterialLabel">Material:</strong> <span id="confMaterial"></span></p>
-            </div>
-            <div id="confServicesList" class="bg-slate-50 rounded-xl p-3 space-y-1 text-slate-700 border border-slate-100"></div>
-            <div class="flex flex-wrap justify-between gap-2 pt-2 text-sm border-t border-slate-100">
+          <!-- Resumo do Pedido (logo abaixo do Card 2) -->
+          <div class="border border-slate-200 rounded-2xl p-4 sm:p-5 text-sm space-y-2.5 bg-white">
+            <p><strong class="text-slate-900" data-i18n="confClientLabel">Cliente:</strong> <span id="confName"></span></p>
+            <p><strong class="text-slate-900" data-i18n="confPhoneLabel">Telemóvel:</strong> <span id="confPhone"></span></p>
+            <p><strong class="text-slate-900" data-i18n="confDateLabel">Data:</strong> <span id="confDate"></span></p>
+            <p><strong class="text-slate-900" data-i18n="confSlotLabel">Horário:</strong> <span id="confSlot"></span></p>
+            <p><strong class="text-slate-900" data-i18n="confAddressLabel">Local:</strong> <span id="confAddress"></span></p>
+            <p><strong class="text-slate-900" data-i18n="confMaterialLabel">Material:</strong> <span id="confMaterial"></span></p>
+            <div class="border-t border-slate-100 pt-2.5 space-y-1 bg-slate-50 rounded-xl p-3" id="confServicesList"></div>
+            <div class="flex flex-wrap justify-between gap-2 pt-2 border-t border-slate-100 text-xs sm:text-sm">
               <span><span data-i18n="confTotalLabel">Total est. (mão de obra):</span> <strong id="confTotal" class="text-slate-900"></strong></span>
-              <span><span data-i18n="confDepositLabel">Sinal:</span> <strong class="text-emerald-600">25 €</strong></span>
+              <span><span data-i18n="confDepositLabel">Sinal:</span> <strong class="text-emerald-700">25 €</strong></span>
               <span><span data-i18n="confRemainingLabel">Restante:</span> <strong id="confRemaining" class="text-slate-900"></strong></span>
             </div>
           </div>
@@ -401,9 +419,12 @@
     </div>
   </main>
 
-  <!-- Rodapé Discreto -->
+  <!-- Rodapé Discreto com Versão -->
   <footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-10 mb-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 border-t border-slate-200 pt-5">
-    <span data-i18n="footerCopy">&copy; Serviços Rápidos de Sábado &bull; Pombal</span>
+    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+      <span data-i18n="footerCopy">&copy; Serviços Rápidos de Sábado &bull; Pombal</span>
+      <span class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-500 font-mono text-[10px] font-semibold">v2.2 · Pombal</span>
+    </div>
     <button type="button" onclick="openAdminModal()"
       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-500 hover:text-slate-900 bg-white transition font-medium">
       <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -413,12 +434,12 @@
     </button>
   </footer>
 
-  <!-- Modal: Gerir Agenda (PIN 1234) -->
+  <!-- Modal: Gerir Agenda (PIN 0000) -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden animate-fade-in">
       <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
         <h3 class="font-bold text-base">Gerir Agenda</h3>
-        <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-white p-1">
+        <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-white p-1" aria-label="Fechar">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -475,7 +496,9 @@
   </div>
 
   <script>
-    // Configuração principal
+    // =========================================================================
+    // Configuração Principal
+    // =========================================================================
     const DEPOSIT_AMOUNT = 25;
     const WHATSAPP_BUSINESS_NUMBER = '351914176666';
     const ADMIN_PIN = '0000';
@@ -483,15 +506,9 @@
     const STORAGE_KEY_LANG = 'pombal_sabado_lang';
 
     // Categorias
-    const CATEGORIES = [
-      'Todos',
-      'Pladur & Barramento',
-      'Eletricidade',
-      'Canalização',
-      'Montagens & Pequenas Reparações'
-    ];
+    const CATEGORIES = ['all', 'pladur', 'eletricidade', 'bricolage'];
 
-    // Faixas horárias de hora a hora
+    // Faixas horárias (de hora a hora)
     const TIME_SLOTS = [
       '08:00–09:00',
       '09:00–10:00',
@@ -511,35 +528,27 @@
       { id: 'z3', fee: 40 }
     ];
 
-    // Lista completa de serviços (ícones SVG inline)
+    // Serviços (apenas mão de obra)
     const SERVICES_DATA = [
-      { id: 'pladur-1', category: 'Pladur & Barramento', price: 35, icon: 'wall' },
-      { id: 'pladur-2', category: 'Pladur & Barramento', price: 45, icon: 'trowel' },
-      { id: 'elet-1', category: 'Eletricidade', price: 30, icon: 'plug' },
-      { id: 'elet-2', category: 'Eletricidade', price: 25, icon: 'bulb' },
-      { id: 'elet-3', category: 'Eletricidade', price: 30, icon: 'bolt' },
-      { id: 'can-1', category: 'Canalização', price: 35, icon: 'drop' },
-      { id: 'can-2', category: 'Canalização', price: 40, icon: 'wrench' },
-      { id: 'can-3', category: 'Canalização', price: 30, icon: 'pipe' },
-      { id: 'mont-1', category: 'Montagens & Pequenas Reparações', price: 35, icon: 'cube' },
-      { id: 'mont-2', category: 'Montagens & Pequenas Reparações', price: 30, icon: 'shelf' },
-      { id: 'mont-3', category: 'Montagens & Pequenas Reparações', price: 35, icon: 'key' }
+      { id: 'pladur_furo', category: 'pladur', price: 35, icon: 'wall' },
+      { id: 'eletricidade_tomadas', category: 'eletricidade', price: 30, icon: 'plug' },
+      { id: 'eletricidade_candeeiro', category: 'eletricidade', price: 25, icon: 'bulb' },
+      { id: 'eletricidade_foco', category: 'eletricidade', price: 30, icon: 'bolt' },
+      { id: 'bricolage_fechadura', category: 'bricolage', price: 35, icon: 'key' },
+      { id: 'bricolage_prateleiras', category: 'bricolage', price: 30, icon: 'shelf' }
     ];
 
+    // Ícones SVG inline (zero dependências externas)
     const ICONS = {
-      wall: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M3 12h18M3 18h18M9 6v6M15 12v6M9 18v0"/></svg>',
-      trowel: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>',
+      wall: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M3 12h18M3 18h18M9 6v6M15 12v6"/></svg>',
       plug: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v4m6-4v4M6 7h12v3a6 6 0 01-12 0V7zm6 9v5"/></svg>',
       bulb: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 00-3.5 10.87c.5.38.87.92 1 1.53h5c.13-.61.5-1.15 1-1.53A6 6 0 0012 3zm-2 15h4m-3 3h2"/></svg>',
       bolt: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>',
-      drop: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0L12 2.69z"/></svg>',
-      wrench: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>',
-      pipe: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10h6a4 4 0 014 4v6M4 14h6v6M14 14h6"/></svg>',
-      cube: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>',
-      shelf: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M5 7v10m14-10v10M3 17h18"/></svg>',
-      key: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>'
+      key: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>',
+      shelf: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M5 7v10m14-10v10M3 17h18"/></svg>'
     };
 
+    // Dicionário Multilingue Completo (PT | EN | FR | DE)
     const I18N = {
       pt: {
         locale: 'pt-PT',
@@ -561,15 +570,15 @@
         timeSlotLabel: 'Faixa Horária (de hora a hora)',
         availabilityDisclaimer: '<strong>Disponibilidade sujeita a confirmação</strong> — aguarde confirmação por WhatsApp antes de transferir o sinal de 25 €.',
         materialLabel: 'Material para o serviço',
-        materialOwnTitle: 'Já tem o material',
+        materialOwnTitle: 'Já tenho o material',
         materialOwnDesc: 'Sem custo adicional.',
-        materialSupplyTitle: 'Prefere que forneça',
+        materialSupplyTitle: 'Preciso que compre material',
         materialSupplyDesc: 'Orçamentado à parte via WhatsApp.',
         nameLabel: 'Nome *',
         namePlaceholder: 'Ex.: João Silva',
         phoneLabel: 'Telemóvel (MB Way / WhatsApp) *',
         phonePlaceholder: 'Ex.: 912 345 678',
-        addressLabel: 'Morada / Localidade *',
+        addressLabel: 'Localidade / Morada *',
         addressPlaceholder: 'Rua, nº e localidade (ex.: Pombal)',
         notesLabel: 'Notas (opcional)',
         notesPlaceholder: 'Algum detalhe adicional sobre o serviço...',
@@ -589,6 +598,8 @@
         confStep1Title: 'Confirmar disponibilidade por WhatsApp',
         confStep1Desc: 'Envie o seu pedido para o <strong>914 176 666</strong> para confirmar se a faixa horária escolhida está disponível.',
         sendWaBtn: 'Enviar Pedido por WhatsApp (914 176 666)',
+        step2LockBanner: 'Disponível após enviar o pedido por WhatsApp (Passo 1)',
+        confirmAvailabilityCheckboxLabel: 'Já recebi confirmação de disponibilidade por WhatsApp',
         confStep2Title: 'Transferir sinal de 25 €',
         confStep2Desc: 'Apenas <strong>após confirmação</strong> da hora pelo WhatsApp.',
         mbwayPhoneLabel: 'Telemóvel MB Way',
@@ -624,11 +635,10 @@
         toastCopyError: 'Não foi possível copiar.',
         toastScheduleReset: 'Todos os horários repostos como livres.',
         categories: {
-          'Todos': 'Todos',
-          'Pladur & Barramento': 'Pladur & Barramento',
-          'Eletricidade': 'Eletricidade',
-          'Canalização': 'Canalização',
-          'Montagens & Pequenas Reparações': 'Montagens & Pequenas Reparações'
+          all: 'Todos',
+          pladur: 'Pladur & Barramento',
+          eletricidade: 'Eletricidade',
+          bricolage: 'Bricolage & Portas'
         },
         zones: {
           z1: { label: 'Pombal (até 5 km)', sub: 'Centro e arredores', badge: 'Grátis' },
@@ -636,19 +646,14 @@
           z3: { label: 'Arredores (15 – 25 km)', sub: 'Soure, Ansião, Guia...', badge: '40 €' }
         },
         services: {
-          'pladur-1': { name: 'Reparação de furo em Pladur', desc: 'Acabamento pronto a pintar.' },
-          'pladur-2': { name: 'Barramento / pequenos remates até 2 m²', desc: 'Correção de fissuras ou imperfeições.' },
-          'elet-1': { name: 'Substituição de tomadas/interruptores até 4 un.', desc: 'Troca ou reaperto existente.' },
-          'elet-2': { name: 'Instalação de candeeiro / plafon por un.', desc: 'Ligação elétrica no ponto existente.' },
-          'elet-3': { name: 'Troca de transformador / foco LED até 3 un.', desc: 'Substituição de focos ou driver.' },
-          'can-1': { name: 'Substituição de torneira', desc: 'Cozinha ou casa de banho.' },
-          'can-2': { name: 'Reparação / troca de autoclismo', desc: 'Afinação ou troca de mecanismo.' },
-          'can-3': { name: 'Desentupimento simples de sifão', desc: 'Limpeza, vedação e teste.' },
-          'mont-1': { name: 'Montagem de móvel pequeno/médio', desc: 'Cómodas, mesas ou estantes em kit.' },
-          'mont-2': { name: 'Fixação de prateleiras, varões ou espelhos até 3 un.', desc: 'Furação, nivelamento e fixação.' },
-          'mont-3': { name: 'Troca de fechadura ou puxador de porta', desc: 'Substituição e ajuste final.' }
+          pladur_furo: { name: 'Reparação de furo em Pladur', desc: 'Acabamento pronto a pintar.' },
+          eletricidade_tomadas: { name: 'Substituição de tomadas/interruptores', desc: 'Até 4 unidades (material à parte).' },
+          eletricidade_candeeiro: { name: 'Instalação de candeeiro / plafon', desc: 'Por unidade, no ponto existente.' },
+          eletricidade_foco: { name: 'Troca de transformador / foco LED', desc: 'Até 3 unidades (material à parte).' },
+          bricolage_fechadura: { name: 'Troca de fechadura ou puxador de porta', desc: 'Substituição e ajuste final.' },
+          bricolage_prateleiras: { name: 'Fixação de prateleiras, varões ou espelhos', desc: 'Até 3 unidades (material à parte).' }
         },
-        waBookingTitle: (ref) => `Olá! Quero confirmar uma reserva de sábado (${ref}).`,
+        waBookingTitle: (ref) => `Olá! Quero confirmar disponibilidade para uma reserva de sábado (${ref}).`,
         waPaymentTitle: (ref, deposit) => `Olá! Confirmo que já efetuei o pagamento do sinal de ${deposit} € via MB Way (Ref: ${ref}).`,
         waPaymentThanks: 'Obrigado! Aguardo a confirmação final.',
         waLabels: {
@@ -688,13 +693,13 @@
         materialLabel: 'Materials for the job',
         materialOwnTitle: 'I already have the materials',
         materialOwnDesc: 'No extra cost.',
-        materialSupplyTitle: 'Please supply materials',
+        materialSupplyTitle: 'Please buy materials',
         materialSupplyDesc: 'Quoted separately via WhatsApp.',
         nameLabel: 'Name *',
         namePlaceholder: 'e.g. John Smith',
         phoneLabel: 'Mobile (MB Way / WhatsApp) *',
         phonePlaceholder: 'e.g. 912 345 678',
-        addressLabel: 'Address / Area *',
+        addressLabel: 'Town / Address *',
         addressPlaceholder: 'Street, number and town (e.g. Pombal)',
         notesLabel: 'Notes (optional)',
         notesPlaceholder: 'Any extra detail about the job...',
@@ -714,6 +719,8 @@
         confStep1Title: 'Confirm availability via WhatsApp',
         confStep1Desc: 'Send your request to <strong>914 176 666</strong> to confirm if your chosen time slot is available.',
         sendWaBtn: 'Send Request via WhatsApp (914 176 666)',
+        step2LockBanner: 'Available after sending your request via WhatsApp (Step 1)',
+        confirmAvailabilityCheckboxLabel: 'I have received availability confirmation via WhatsApp',
         confStep2Title: 'Transfer €25 deposit',
         confStep2Desc: 'Only <strong>after confirmation</strong> of the time slot via WhatsApp.',
         mbwayPhoneLabel: 'MB Way Mobile',
@@ -749,11 +756,10 @@
         toastCopyError: 'Could not copy.',
         toastScheduleReset: 'All time slots reset to free.',
         categories: {
-          'Todos': 'All',
-          'Pladur & Barramento': 'Drywall & Skimming',
-          'Eletricidade': 'Electrical',
-          'Canalização': 'Plumbing',
-          'Montagens & Pequenas Reparações': 'Assembly & Small Repairs'
+          all: 'All',
+          pladur: 'Drywall & Skimming',
+          eletricidade: 'Electrical',
+          bricolage: 'Handyman & Doors'
         },
         zones: {
           z1: { label: 'Pombal (up to 5 km)', sub: 'Town center & surroundings', badge: 'Free' },
@@ -761,19 +767,14 @@
           z3: { label: 'Nearby (15 – 25 km)', sub: 'Soure, Ansião, Guia...', badge: '40 €' }
         },
         services: {
-          'pladur-1': { name: 'Drywall hole repair', desc: 'Finished and ready to paint.' },
-          'pladur-2': { name: 'Skimming / small patch up to 2 m²', desc: 'Crack and surface touch-up.' },
-          'elet-1': { name: 'Replace sockets/switches up to 4 pcs', desc: 'Replacement or tightening.' },
-          'elet-2': { name: 'Ceiling light / lamp installation (each)', desc: 'Connection to existing point.' },
-          'elet-3': { name: 'LED spotlight / driver swap up to 3 pcs', desc: 'Replacement of spotlights or driver.' },
-          'can-1': { name: 'Tap / faucet replacement', desc: 'Kitchen or bathroom.' },
-          'can-2': { name: 'Cistern repair / replacement', desc: 'Adjustment or mechanism swap.' },
-          'can-3': { name: 'Simple siphon unclogging', desc: 'Cleaning, sealing and test.' },
-          'mont-1': { name: 'Small/medium furniture assembly', desc: 'Flat-pack dressers, tables or shelves.' },
-          'mont-2': { name: 'Shelf, rod or mirror mounting up to 3 pcs', desc: 'Drilling, leveling and fixing.' },
-          'mont-3': { name: 'Door lock or handle replacement', desc: 'Swap and final adjustment.' }
+          pladur_furo: { name: 'Drywall hole repair', desc: 'Finished and ready to paint.' },
+          eletricidade_tomadas: { name: 'Replace sockets/switches', desc: 'Up to 4 units (materials separate).' },
+          eletricidade_candeeiro: { name: 'Ceiling light / lamp installation', desc: 'Per unit, on existing point.' },
+          eletricidade_foco: { name: 'LED spotlight / driver swap', desc: 'Up to 3 units (materials separate).' },
+          bricolage_fechadura: { name: 'Door lock or handle replacement', desc: 'Swap and final adjustment.' },
+          bricolage_prateleiras: { name: 'Shelf, rod or mirror mounting', desc: 'Up to 3 units (materials separate).' }
         },
-        waBookingTitle: (ref) => `Hello! I would like to confirm a Saturday booking (${ref}).`,
+        waBookingTitle: (ref) => `Hello! I would like to confirm availability for a Saturday booking (${ref}).`,
         waPaymentTitle: (ref, deposit) => `Hello! I confirm that I have paid the €${deposit} deposit via MB Way (Ref: ${ref}).`,
         waPaymentThanks: 'Thank you! Looking forward to your final confirmation.',
         waLabels: {
@@ -813,13 +814,13 @@
         materialLabel: 'Matériel pour l\'intervention',
         materialOwnTitle: 'J\'ai déjà le matériel',
         materialOwnDesc: 'Sans frais supplémentaires.',
-        materialSupplyTitle: 'Je préfère que vous fournissiez',
+        materialSupplyTitle: 'Merci d\'acheter le matériel',
         materialSupplyDesc: 'Devis séparé via WhatsApp.',
         nameLabel: 'Nom *',
         namePlaceholder: 'Ex. : Jean Dupont',
         phoneLabel: 'Téléphone (MB Way / WhatsApp) *',
         phonePlaceholder: 'Ex. : 912 345 678',
-        addressLabel: 'Adresse / Localité *',
+        addressLabel: 'Localité / Adresse *',
         addressPlaceholder: 'Rue, n° et ville (ex. : Pombal)',
         notesLabel: 'Notes (optionnel)',
         notesPlaceholder: 'Détail supplémentaire sur le service...',
@@ -839,6 +840,8 @@
         confStep1Title: 'Confirmer la disponibilité sur WhatsApp',
         confStep1Desc: 'Envoyez votre demande au <strong>914 176 666</strong> pour vérifier si le créneau choisi est libre.',
         sendWaBtn: 'Envoyer sur WhatsApp (914 176 666)',
+        step2LockBanner: 'Disponible après l\'envoi de la demande sur WhatsApp (Étape 1)',
+        confirmAvailabilityCheckboxLabel: 'J\'ai reçu la confirmation de disponibilité sur WhatsApp',
         confStep2Title: 'Virer l\'acompte de 25 €',
         confStep2Desc: 'Uniquement <strong>après confirmation</strong> de l\'horaire sur WhatsApp.',
         mbwayPhoneLabel: 'Numéro MB Way',
@@ -874,11 +877,10 @@
         toastCopyError: 'Impossible de copier.',
         toastScheduleReset: 'Tous les créneaux sont de nouveau libres.',
         categories: {
-          'Todos': 'Tous',
-          'Pladur & Barramento': 'Placo & Enduit',
-          'Eletricidade': 'Électricité',
-          'Canalização': 'Plomberie',
-          'Montagens & Pequenas Reparações': 'Montages & Petites Réparations'
+          all: 'Tous',
+          pladur: 'Placo & Enduit',
+          eletricidade: 'Électricité',
+          bricolage: 'Bricolage & Portes'
         },
         zones: {
           z1: { label: 'Pombal (jusqu\'à 5 km)', sub: 'Centre et alentours', badge: 'Gratuit' },
@@ -886,19 +888,14 @@
           z3: { label: 'Alentours (15 – 25 km)', sub: 'Soure, Ansião, Guia...', badge: '40 €' }
         },
         services: {
-          'pladur-1': { name: 'Réparation de trou en placo', desc: 'Finition prête à peindre.' },
-          'pladur-2': { name: 'Enduit / petites retouches jusqu\'à 2 m²', desc: 'Correction de fissures ou imperfections.' },
-          'elet-1': { name: 'Remplacement prises/interrupteurs (jusqu\'à 4)', desc: 'Remplacement ou resserrage.' },
-          'elet-2': { name: 'Installation de luminaire / plafonnier (unité)', desc: 'Branchement sur point existant.' },
-          'elet-3': { name: 'Remplacement spot LED / driver (jusqu\'à 3)', desc: 'Remplacement des spots ou transformateur.' },
-          'can-1': { name: 'Remplacement de robinet', desc: 'Cuisine ou salle de bain.' },
-          'can-2': { name: 'Réparation / remplacement chasse d\'eau', desc: 'Réglage ou changement de mécanisme.' },
-          'can-3': { name: 'Débouchage simple de siphon', desc: 'Nettoyage, étanchéité et test.' },
-          'mont-1': { name: 'Montage meuble petit/moyen', desc: 'Commodes, tables ou étagères en kit.' },
-          'mont-2': { name: 'Fixation étagères, tringles ou miroirs (jusqu\'à 3)', desc: 'Perçage, niveau et fixation.' },
-          'mont-3': { name: 'Remplacement serrure ou poignée de porte', desc: 'Remplacement et réglage final.' }
+          pladur_furo: { name: 'Réparation de trou en placo', desc: 'Finition prête à peindre.' },
+          eletricidade_tomadas: { name: 'Remplacement prises/interrupteurs', desc: 'Jusqu\'à 4 unités (matériel en sus).' },
+          eletricidade_candeeiro: { name: 'Installation de luminaire / plafonnier', desc: 'Par unité, sur point existant.' },
+          eletricidade_foco: { name: 'Remplacement spot LED / driver', desc: 'Jusqu\'à 3 unités (matériel en sus).' },
+          bricolage_fechadura: { name: 'Remplacement serrure ou poignée', desc: 'Remplacement et réglage final.' },
+          bricolage_prateleiras: { name: 'Fixation étagères, tringles ou miroirs', desc: 'Jusqu\'à 3 unités (matériel en sus).' }
         },
-        waBookingTitle: (ref) => `Bonjour ! Je souhaite confirmer une réservation du samedi (${ref}).`,
+        waBookingTitle: (ref) => `Bonjour ! Je souhaite confirmer la disponibilité pour une réservation du samedi (${ref}).`,
         waPaymentTitle: (ref, deposit) => `Bonjour ! Je confirme avoir effectué le paiement de l'acompte de ${deposit} € par MB Way (Réf : ${ref}).`,
         waPaymentThanks: 'Merci ! Dans l\'attente de votre confirmation finale.',
         waLabels: {
@@ -944,7 +941,7 @@
         namePlaceholder: 'z. B. Max Mustermann',
         phoneLabel: 'Handy (MB Way / WhatsApp) *',
         phonePlaceholder: 'z. B. 912 345 678',
-        addressLabel: 'Adresse / Ort *',
+        addressLabel: 'Ort / Adresse *',
         addressPlaceholder: 'Straße, Nr. und Ort (z. B. Pombal)',
         notesLabel: 'Hinweise (optional)',
         notesPlaceholder: 'Weitere Details zum Auftrag...',
@@ -964,6 +961,8 @@
         confStep1Title: 'Verfügbarkeit per WhatsApp bestätigen',
         confStep1Desc: 'Senden Sie Ihre Anfrage an <strong>914 176 666</strong>, um zu prüfen, ob das gewählte Zeitfenster frei ist.',
         sendWaBtn: 'Per WhatsApp senden (914 176 666)',
+        step2LockBanner: 'Verfügbar nach dem Senden der Anfrage per WhatsApp (Schritt 1)',
+        confirmAvailabilityCheckboxLabel: 'Ich habe die Verfügbarkeitsbestätigung per WhatsApp erhalten',
         confStep2Title: '25 € Anzahlung überweisen',
         confStep2Desc: 'Erst <strong>nach Bestätigung</strong> des Termins per WhatsApp.',
         mbwayPhoneLabel: 'MB Way Nummer',
@@ -999,11 +998,10 @@
         toastCopyError: 'Kopieren nicht möglich.',
         toastScheduleReset: 'Alle Zeitfenster wieder als frei markiert.',
         categories: {
-          'Todos': 'Alle',
-          'Pladur & Barramento': 'Trockenbau & Spachteln',
-          'Eletricidade': 'Elektrik',
-          'Canalização': 'Sanitär',
-          'Montagens & Pequenas Reparações': 'Montage & Kleine Reparaturen'
+          all: 'Alle',
+          pladur: 'Trockenbau & Spachteln',
+          eletricidade: 'Elektrik',
+          bricolage: 'Montage & Türen'
         },
         zones: {
           z1: { label: 'Pombal (bis 5 km)', sub: 'Zentrum & Umgebung', badge: 'Gratis' },
@@ -1011,19 +1009,14 @@
           z3: { label: 'Umland (15 – 25 km)', sub: 'Soure, Ansião, Guia...', badge: '40 €' }
         },
         services: {
-          'pladur-1': { name: 'Loch in Gipskarton reparieren', desc: 'Streichfertig verspachtelt.' },
-          'pladur-2': { name: 'Spachteln / Ausbessern bis 2 m²', desc: 'Kleine Risse oder Unebenheiten.' },
-          'elet-1': { name: 'Steckdosen/Schalter tauschen bis 4 Stk.', desc: 'Austausch oder Nachziehen.' },
-          'elet-2': { name: 'Deckenlampe / Leuchte montieren (Stk.)', desc: 'Anschluss an vorhandenem Punkt.' },
-          'elet-3': { name: 'LED-Spot / Trafo tauschen bis 3 Stk.', desc: 'Austausch von Spots oder Netzteil.' },
-          'can-1': { name: 'Wasserhahn austauschen', desc: 'Küche oder Bad.' },
-          'can-2': { name: 'Spülkasten reparieren / tauschen', desc: 'Einstellung oder Mechaniktausch.' },
-          'can-3': { name: 'Einfache Siphon-Entstopfung', desc: 'Reinigung, Abdichtung und Test.' },
-          'mont-1': { name: 'Kleine/mittlere Möbelmontage', desc: 'Kommoden, Tische oder Regale (Bausatz).' },
-          'mont-2': { name: 'Regale, Stangen oder Spiegel bis 3 Stk.', desc: 'Bohren, Ausrichten und Befestigen.' },
-          'mont-3': { name: 'Türschloss oder Griff tauschen', desc: 'Austausch und Feineinstellung.' }
+          pladur_furo: { name: 'Loch in Gipskarton reparieren', desc: 'Streichfertig verspachtelt.' },
+          eletricidade_tomadas: { name: 'Steckdosen/Schalter tauschen', desc: 'Bis 4 Einheiten (Material separat).' },
+          eletricidade_candeeiro: { name: 'Deckenlampe / Leuchte montieren', desc: 'Pro Einheit, an vorhandenem Punkt.' },
+          eletricidade_foco: { name: 'LED-Spot / Trafo tauschen', desc: 'Bis 3 Einheiten (Material separat).' },
+          bricolage_fechadura: { name: 'Türschloss oder Griff tauschen', desc: 'Austausch und Feineinstellung.' },
+          bricolage_prateleiras: { name: 'Regale, Stangen oder Spiegel montieren', desc: 'Bis 3 Einheiten (Material separat).' }
         },
-        waBookingTitle: (ref) => `Hallo! Ich möchte einen Samstagstermin bestätigen (${ref}).`,
+        waBookingTitle: (ref) => `Hallo! Ich möchte die Verfügbarkeit für einen Samstagstermin bestätigen (${ref}).`,
         waPaymentTitle: (ref, deposit) => `Hallo! Ich bestätige, dass ich die Anzahlung von ${deposit} € per MB Way bezahlt habe (Ref: ${ref}).`,
         waPaymentThanks: 'Vielen Dank! Ich freue mich auf die endgültige Bestätigung.',
         waLabels: {
@@ -1043,6 +1036,9 @@
       }
     };
 
+    // =========================================================================
+    // Helpers de localStorage e Estado
+    // =========================================================================
     function loadAvailability() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_AVAILABILITY);
@@ -1072,29 +1068,25 @@
     }
 
     // Estado da aplicação
-    let activeCategory = 'Todos';
+    let activeCategory = 'all';
     let selectedServiceIds = new Set();
     let selectedZoneId = 'z1';
     let selectedSaturdayIso = '';
     let selectedSaturday = '';
     let selectedSlot = '';
     let currentRefCode = '';
+    let step1Clicked = false;
     let availabilityMap = loadAvailability();
 
+    // =========================================================================
+    // Tradução & Renderização Inicial Garantida
+    // =========================================================================
     function applyTranslations() {
       const dict = t();
       document.documentElement.lang = dict.locale;
       document.title = dict.pageTitle;
 
-      // Botões do seletor de idioma
-      document.querySelectorAll('#langSwitcher button').forEach((btn) => {
-        const active = btn.getAttribute('data-lang') === currentLang;
-        btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-          active ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-300 hover:text-white'
-        }`;
-      });
-
-      // Header
+      // Cabeçalho
       document.getElementById('headerLocation').textContent = dict.headerLocation;
       document.getElementById('headerTitle').textContent = dict.headerTitle;
       document.getElementById('headerSubtitle').innerHTML = dict.headerSubtitle;
@@ -1104,23 +1096,37 @@
         `https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=${encodeURIComponent(dict.headerWaMsg)}`
       );
 
-      // Textos estáticos
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key] !== undefined) el.textContent = dict[key];
-      });
-      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
-        const key = el.getAttribute('data-i18n-html');
-        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      // Estado ativo do seletor de idioma
+      document.querySelectorAll('#langSwitcher button[data-lang]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang') === currentLang;
+        btn.className = isActive
+          ? 'px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-amber-500 text-slate-950 shadow-sm'
+          : 'px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-slate-300 hover:text-white hover:bg-white/10';
       });
 
-      // Placeholders
+      // Textos simples com data-i18n
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined && typeof dict[key] === 'string') {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Textos HTML com data-i18n-html
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined && typeof dict[key] === 'string') {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      // Placeholders do formulário
       document.getElementById('clientName').placeholder = dict.namePlaceholder;
       document.getElementById('clientPhone').placeholder = dict.phonePlaceholder;
       document.getElementById('clientAddress').placeholder = dict.addressPlaceholder;
       document.getElementById('clientNotes').placeholder = dict.notesPlaceholder;
 
-      // Renderização dinâmica
+      // Renderizações dinâmicas
       renderCategoryTabs();
       renderServices();
       renderZones();
@@ -1129,6 +1135,7 @@
 
       if (!document.getElementById('confirmationView').classList.contains('hidden')) {
         refreshConfirmationView();
+        updateStep2State();
       }
     }
 
@@ -1137,6 +1144,32 @@
       currentLang = lang;
       try { localStorage.setItem(STORAGE_KEY_LANG, lang); } catch (e) {}
       applyTranslations();
+    }
+
+    function updateStep2State() {
+      const lockBanner = document.getElementById('step2LockBanner');
+      const innerContent = document.getElementById('step2InnerContent');
+      const checkbox = document.getElementById('confirmAvailabilityCheckbox');
+      const payBtn = document.getElementById('whatsappConfirmPaymentBtn');
+      if (!lockBanner || !innerContent || !checkbox || !payBtn) return;
+
+      if (step1Clicked) {
+        lockBanner.classList.add('hidden');
+        innerContent.classList.remove('opacity-50', 'pointer-events-none', 'select-none');
+      } else {
+        lockBanner.classList.remove('hidden');
+        innerContent.classList.add('opacity-50', 'pointer-events-none', 'select-none');
+        checkbox.checked = false;
+      }
+
+      const canPay = step1Clicked && checkbox.checked;
+      if (canPay) {
+        payBtn.classList.remove('opacity-50', 'pointer-events-none');
+        payBtn.setAttribute('aria-disabled', 'false');
+      } else {
+        payBtn.classList.add('opacity-50', 'pointer-events-none');
+        payBtn.setAttribute('aria-disabled', 'true');
+      }
     }
 
     function copyMbwayPhone() {
@@ -1193,14 +1226,17 @@
       const diff = (6 - d.getDay() + 7) % 7 || 7;
       d.setDate(d.getDate() + diff);
       const loc = t().locale;
-      const shortFmt = new Intl.DateTimeFormat(loc, { day: '2-digit', month: 'short' });
       const fullFmt = new Intl.DateTimeFormat(loc, { weekday: 'long', day: '2-digit', month: 'long' });
 
       for (let i = 0; i < count; i++) {
         const y = d.getFullYear();
         const m = String(d.getMonth() + 1).padStart(2, '0');
         const day = String(d.getDate()).padStart(2, '0');
-        list.push({ iso: `${y}-${m}-${day}`, short: shortFmt.format(d), full: fullFmt.format(d) });
+        list.push({
+          iso: `${y}-${m}-${day}`,
+          short: `${day}/${m}`,
+          full: fullFmt.format(d)
+        });
         d.setDate(d.getDate() + 7);
       }
       return list;
@@ -1227,13 +1263,13 @@
     function renderServices() {
       const dict = t();
       const grid = document.getElementById('servicesGrid');
-      const items = activeCategory === 'Todos'
+      const items = activeCategory === 'all'
         ? SERVICES_DATA
         : SERVICES_DATA.filter((s) => s.category === activeCategory);
 
       grid.innerHTML = items.map((s) => {
         const selected = selectedServiceIds.has(s.id);
-        const tr = dict.services[s.id] || s;
+        const tr = dict.services[s.id] || { name: s.id, desc: '' };
         return `
           <div class="rounded-2xl border-2 p-4 flex flex-col justify-between gap-3 transition ${
             selected ? 'service-card-selected' : 'border-slate-200 bg-white hover:border-slate-300'
@@ -1242,7 +1278,7 @@
               <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                 selected ? 'bg-amber-500 text-slate-950' : 'bg-slate-100 text-slate-600'
               }">
-                ${ICONS[s.icon] || ICONS.wrench}
+                ${ICONS[s.icon] || ICONS.wall}
               </div>
               <div>
                 <h4 class="font-bold text-sm text-slate-900 leading-snug">${tr.name}</h4>
@@ -1276,7 +1312,7 @@
       const dict = t();
       document.getElementById('zoneSelector').innerHTML = TRAVEL_ZONES.map((z) => {
         const selected = selectedZoneId === z.id;
-        const tr = dict.zones[z.id] || z;
+        const tr = dict.zones[z.id] || { label: z.id, sub: '', badge: `${z.fee} €` };
         return `
           <button type="button" onclick="selectZone('${z.id}')"
             class="text-left p-4 rounded-2xl border-2 transition ${
@@ -1371,7 +1407,7 @@
       const dict = t();
       const items = SERVICES_DATA.filter((s) => selectedServiceIds.has(s.id));
       const zone = TRAVEL_ZONES.find((z) => z.id === selectedZoneId) || TRAVEL_ZONES[0];
-      const zoneTr = dict.zones[zone.id] || zone;
+      const zoneTr = dict.zones[zone.id] || { label: zone.id };
       const subtotal = items.reduce((sum, i) => sum + i.price, 0);
       const total = subtotal > 0 ? subtotal + zone.fee : 0;
       const remaining = total > 0 ? Math.max(0, total - DEPOSIT_AMOUNT) : 0;
@@ -1383,7 +1419,7 @@
       document.getElementById('summaryItemsList').innerHTML = items.length === 0
         ? `<p class="text-sm text-slate-400 italic py-2">${dict.noServices}</p>`
         : items.map((i) => {
-          const tr = dict.services[i.id] || i;
+          const tr = dict.services[i.id] || { name: i.id };
           return `
             <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-xs">
               <span class="text-slate-700 font-medium">${tr.name}</span>
@@ -1470,7 +1506,7 @@
 
       const items = SERVICES_DATA.filter((s) => selectedServiceIds.has(s.id));
       const zone = TRAVEL_ZONES.find((z) => z.id === selectedZoneId) || TRAVEL_ZONES[0];
-      const zoneTr = dict.zones[zone.id] || zone;
+      const zoneTr = dict.zones[zone.id] || { label: zone.id };
       const subtotal = items.reduce((sum, i) => sum + i.price, 0);
       const total = subtotal + zone.fee;
       const remaining = Math.max(0, total - DEPOSIT_AMOUNT);
@@ -1488,11 +1524,12 @@
 
       document.getElementById('confServicesList').innerHTML =
         items.map((i) => {
-          const tr = dict.services[i.id] || i;
-          return `<div class="flex justify-between text-xs sm:text-sm"><span>• ${tr.name}</span><span class="font-semibold">${i.price} €</span></div>`;
+          const tr = dict.services[i.id] || { name: i.id };
+          return `<div class="flex justify-between text-xs sm:text-sm gap-2"><span>• ${tr.name}</span><span class="font-semibold shrink-0">${i.price} €</span></div>`;
         }).join('') +
-        `<div class="flex justify-between text-xs sm:text-sm border-t border-slate-200 pt-1 mt-1"><span>• ${dict.travelLabel} (${zoneTr.label})</span><span class="font-semibold">${zone.fee === 0 ? dict.freeLabel : zone.fee + ' €'}</span></div>`;
+        `<div class="flex justify-between text-xs sm:text-sm border-t border-slate-200 pt-1 mt-1 gap-2"><span>• ${dict.travelLabel} (${zoneTr.label})</span><span class="font-semibold shrink-0">${zone.fee === 0 ? dict.freeLabel : zone.fee + ' €'}</span></div>`;
 
+      // Mensagem 1: Pedido completo de disponibilidade
       const wl = dict.waLabels;
       const waMsg = [
         dict.waBookingTitle(currentRefCode),
@@ -1505,7 +1542,7 @@
         `${wl.material}: ${materialChoice}`,
         '',
         `${wl.services}:`,
-        ...items.map((i) => `- ${(dict.services[i.id] || i).name} (${i.price} €)`),
+        ...items.map((i) => `- ${(dict.services[i.id] || { name: i.id }).name} (${i.price} €)`),
         `- ${wl.travel} (${zoneTr.label}): ${zone.fee === 0 ? dict.freeLabel : zone.fee + ' €'}`,
         '',
         `${wl.total}: ${total} €`,
@@ -1519,6 +1556,7 @@
         `https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=${encodeURIComponent(waMsg)}`
       );
 
+      // Mensagem 2: Apenas confirmação de pagamento + agradecimento
       const waPaymentMsg = [
         dict.waPaymentTitle(currentRefCode, DEPOSIT_AMOUNT),
         '',
@@ -1535,7 +1573,7 @@
       );
     }
 
-    // Painel Admin (PIN 1234)
+    // Painel Admin Local (PIN 0000)
     function openAdminModal() {
       document.getElementById('adminModal').classList.remove('hidden');
       document.getElementById('adminPinScreen').classList.remove('hidden');
@@ -1597,6 +1635,7 @@
       showToast(t().toastScheduleReset, 'success');
     }
 
+    // Inicialização no DOMContentLoaded
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('clearSelectionBtn').addEventListener('click', () => {
         selectedServiceIds.clear();
@@ -1625,7 +1664,11 @@
         }
 
         currentRefCode = `PMB-${Math.floor(1000 + Math.random() * 9000)}`;
+        step1Clicked = false;
+        const cb = document.getElementById('confirmAvailabilityCheckbox');
+        if (cb) cb.checked = false;
         refreshConfirmationView();
+        updateStep2State();
 
         document.getElementById('bookingView').classList.add('hidden');
         document.getElementById('mobileBottomBar').classList.add('hidden');
@@ -1633,7 +1676,16 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
+      document.getElementById('whatsappSendBtn').addEventListener('click', () => {
+        step1Clicked = true;
+        updateStep2State();
+      });
+
       document.getElementById('backToEditBtn').addEventListener('click', () => {
+        step1Clicked = false;
+        const cb = document.getElementById('confirmAvailabilityCheckbox');
+        if (cb) cb.checked = false;
+        updateStep2State();
         document.getElementById('confirmationView').classList.add('hidden');
         document.getElementById('bookingView').classList.remove('hidden');
         document.getElementById('mobileBottomBar').classList.remove('hidden');
