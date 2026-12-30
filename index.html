@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Serviços Rápidos de Sábado · Pombal</title>
+  <title>Serviços Rápidos de Sábado - Pombal</title>
 
-  <!-- Open Graph / Partilha WhatsApp & SMS -->
+  <!-- Open Graph / Pré-visualização WhatsApp & SMS -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dxx08.github.io/servicos_sabado/" />
-  <meta property="og:title" content="Serviços Rápidos de Sábado · Pombal" />
-  <meta property="og:description" content="Pequenas reparações e montagens ao sábado. Preços transparentes de mão de obra com deslocação calculada automaticamente." />
+  <meta property="og:title" content="Serviços Rápidos de Sábado - Pombal" />
+  <meta property="og:description" content="Pequenas reparações e montagens ao sábado em Pombal e arredores. Preços transparentes de mão de obra." />
 
   <!-- Fonte Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,11 +49,11 @@
   </div>
 
   <!-- Wrapper Principal -->
-  <div class="max-w-2xl mx-auto min-h-screen bg-slate-100 shadow-sm flex flex-col">
+  <div class="max-w-2xl mx-auto min-h-screen bg-slate-100 flex flex-col">
 
-    <!-- ================= HEADER (DARK NAVY, CENTRADO, SEM BADGE POMBAL) ================= -->
+    <!-- ================= HEADER (DARK SLATE GRADIENT, CENTRADO, SEM BADGE POMBAL) ================= -->
     <header class="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 text-white px-4 pt-5 pb-12 sm:px-6">
-      <!-- Linha de topo: apenas seletor de idioma à direita -->
+      <!-- Linha de topo: apenas seletor de idioma alinhado à direita -->
       <div class="flex justify-end mb-4">
         <div class="inline-flex items-center bg-slate-800/90 border border-slate-700/80 rounded-full p-1 gap-0.5" role="group" aria-label="Idioma">
           <button type="button" data-lang="pt" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-colors">PT</button>
@@ -71,7 +71,7 @@
         Pequenas reparações e montagens ao sábado. Preços transparentes de <strong class="text-white">mão de obra</strong> com deslocação calculada automaticamente.
       </p>
 
-      <!-- Linha de ações: WhatsApp (flex-1) + Partilhar (ícone quadrado discreto) -->
+      <!-- Linha única de botões: WhatsApp (flex-1) + Partilhar (ícone quadrado discreto) -->
       <div class="mt-6 flex items-center gap-2 max-w-md mx-auto">
         <a id="headerWhatsappBtn"
            href="https://wa.me/351914176666"
@@ -99,44 +99,101 @@
     </header>
 
     <!-- ================= CONTEÚDO PRINCIPAL (CARTÃO BRANCO FLUTUANTE SOBREPOSTO) ================= -->
-    <main class="flex-1 -mt-6 relative z-10 mx-3 sm:mx-4 bg-white rounded-t-2xl sm:rounded-t-3xl shadow-md px-4 pt-5 pb-8 sm:px-6 space-y-8">
+    <main class="flex-1 mx-3 sm:mx-4 -mt-6 relative z-10 rounded-t-2xl sm:rounded-t-3xl shadow-md bg-white px-4 pt-5 pb-8 sm:px-6 space-y-8">
 
-      <!-- ========= ECRÃ DE RESERVA (INICIAL) ========= -->
+      <!-- ========= PÁGINA 1: FORMULÁRIO DE RESERVA ========= -->
       <div id="bookingView" class="space-y-8">
 
-        <!-- PASSO 1: SERVIÇOS -->
+        <!-- CARTÃO 1: SERVIÇOS (PASSO 1) -->
         <section id="servicesSection" class="space-y-4">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-500" data-i18n="step1Tag">Passo 1</span>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5" data-i18n="step1Title">Escolha os Serviços</h2>
-            <p class="text-sm text-slate-500 mt-0.5" data-i18n="step1Subtitle">Valores de mão de obra estimados</p>
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-500" data-i18n="step1Tag">Passo 1</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5" data-i18n="step1Title">Escolha os Serviços</h2>
+              <p class="text-sm text-slate-500 mt-0.5" data-i18n="step1Subtitle">Valores de mão de obra estimados</p>
+            </div>
+            <button type="button" id="toggleAllServicesBtn"
+                    class="shrink-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+              Ver todos (19)
+            </button>
           </div>
 
-          <!-- Seletor de Categorias Sticky -->
-          <div class="sticky top-0 z-20 -mx-4 px-4 py-2.5 sm:-mx-6 sm:px-6 bg-white/90 backdrop-blur-md border-b border-slate-100">
+          <!-- Barra de Pesquisa -->
+          <div class="relative">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 class="text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+            </svg>
+            <input id="serviceSearchInput" type="search"
+                   class="w-full rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white pl-10 pr-9 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition"
+                   placeholder="Pesquisar serviço (ex.: torneira, pladur, estore, tomada)..."
+                   data-i18n-placeholder="phSearch" />
+            <button type="button" id="clearSearchBtn"
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 items-center justify-center"
+                    aria-label="Limpar pesquisa">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Filtros de Categorias (Sticky) -->
+          <div class="sticky top-0 z-20 -mx-4 px-4 py-2.5 sm:-mx-6 sm:px-6 bg-white/95 backdrop-blur-md border-b border-slate-100">
             <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
           </div>
 
+          <!-- Chips de Serviços Selecionados -->
+          <div id="selectedServicesChips" class="hidden flex-wrap gap-1.5"></div>
+
           <!-- Lista de Cartões de Serviços -->
           <div id="servicesList" class="grid grid-cols-1 gap-3"></div>
+          <p id="errServices" class="hidden text-xs font-semibold text-rose-600"></p>
         </section>
 
-        <!-- PASSO 2: DESLOCAÇÃO -->
-        <section id="travelSection" class="space-y-4 pt-2 border-t border-slate-100">
+        <!-- CARTÃO 2: MATERIAL (OBRIGATÓRIO, SEM PRÉ-SELEÇÃO) -->
+        <section id="materialSection" class="space-y-3 pt-4 border-t border-slate-100 rounded-2xl transition-all">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-500" data-i18n="materialTag">Material</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5" data-i18n="materialTitle">Já tem o material? *</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5" data-i18n="materialSubtitle">Os valores apresentados referem-se apenas à mão de obra.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" data-material="client"
+                    class="material-btn text-left rounded-xl border border-slate-200 bg-white p-3.5 transition flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5 material-radio"></span>
+              <div>
+                <p class="text-sm font-bold text-slate-900" data-i18n="matClientTitle">Já tenho o material</p>
+                <p class="text-xs text-slate-500 mt-0.5" data-i18n="matClientDesc">O técnico apenas executa o serviço.</p>
+              </div>
+            </button>
+            <button type="button" data-material="quote"
+                    class="material-btn text-left rounded-xl border border-slate-200 bg-white p-3.5 transition flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5 material-radio"></span>
+              <div>
+                <p class="text-sm font-bold text-slate-900" data-i18n="matQuoteTitle">Orçamentar material à parte</p>
+                <p class="text-xs text-slate-500 mt-0.5" data-i18n="matQuoteDesc">Confirmamos o custo do material no WhatsApp.</p>
+              </div>
+            </button>
+          </div>
+          <p id="errMaterial" class="hidden text-xs font-semibold text-rose-600"></p>
+        </section>
+
+        <!-- CARTÃO 3: DESLOCAÇÃO -->
+        <section id="travelSection" class="space-y-4 pt-4 border-t border-slate-100">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-500" data-i18n="travelTag">Deslocação</span>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-0.5" data-i18n="travelTitle">Distância / Zona</h2>
+            <p class="text-sm text-slate-500 mt-0.5" data-i18n="travelSubtitle">Selecione a área onde o serviço será realizado.</p>
+          </div>
+          <div id="travelZonesList" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </section>
+
+        <!-- CARTÃO 4: DATA / SÁBADO (PASSO 2) -->
+        <section id="scheduleSection" class="space-y-4 pt-4 border-t border-slate-100">
           <div>
             <span class="text-xs font-extrabold uppercase tracking-wider text-amber-500" data-i18n="step2Tag">Passo 2</span>
-            <h2 class="text-xl font-extrabold text-slate-900 mt-0.5" data-i18n="step2Title">Zona de Deslocação</h2>
-            <p class="text-sm text-slate-500 mt-0.5" data-i18n="step2Subtitle">Selecione a área onde o serviço será realizado.</p>
-          </div>
-          <div id="travelZonesList" class="grid grid-cols-1 gap-2.5"></div>
-        </section>
-
-        <!-- PASSO 3: DATA E HORA -->
-        <section id="scheduleSection" class="space-y-4 pt-2 border-t border-slate-100">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-500" data-i18n="step3Tag">Passo 3</span>
-            <h2 class="text-xl font-extrabold text-slate-900 mt-0.5" data-i18n="step3Title">Escolha o Sábado e Horário</h2>
-            <p class="text-sm text-slate-500 mt-0.5" data-i18n="step3Subtitle">Próximos 6 sábados disponíveis (08:00 às 18:00).</p>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-0.5" data-i18n="step2Title">Escolha o Sábado e Horário</h2>
+            <p class="text-sm text-slate-500 mt-0.5" data-i18n="step2Subtitle">Próximos 6 sábados disponíveis (08:00 às 18:00).</p>
           </div>
 
           <div>
@@ -146,16 +203,17 @@
 
           <div>
             <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2" data-i18n="timeLabel">Horário Preferencial</p>
-            <div id="timeSlotsGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
+            <div id="timeSlotsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
           </div>
+          <p id="errSchedule" class="hidden text-xs font-semibold text-rose-600"></p>
         </section>
 
-        <!-- PASSO 4: DADOS DO CLIENTE -->
-        <section id="clientSection" class="space-y-4 pt-2 border-t border-slate-100">
+        <!-- CARTÃO 5: DADOS DO CLIENTE -->
+        <section id="clientSection" class="space-y-4 pt-4 border-t border-slate-100">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-500" data-i18n="step4Tag">Passo 4</span>
-            <h2 class="text-xl font-extrabold text-slate-900 mt-0.5" data-i18n="step4Title">Os Seus Dados</h2>
-            <p class="text-sm text-slate-500 mt-0.5" data-i18n="step4Subtitle">Preencha para preparar o pedido de disponibilidade.</p>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-500" data-i18n="clientTag">Passo 3</span>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-0.5" data-i18n="clientTitle">Os Seus Dados</h2>
+            <p class="text-sm text-slate-500 mt-0.5" data-i18n="clientSubtitle">Os seus dados ficam guardados até confirmar o pagamento.</p>
           </div>
 
           <form id="bookingForm" class="space-y-4" novalidate>
@@ -187,7 +245,7 @@
               <label for="clientAccess" class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="labelAccess">Acesso / Estacionamento (opcional)</label>
               <input id="clientAccess" type="text"
                      class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition"
-                     placeholder="Ex.: 2.º andar sem elevador, código da porta, estacionamento..." data-i18n-placeholder="phAccess" />
+                     placeholder="Ex.: 2.º andar sem elevador, código da porta..." data-i18n-placeholder="phAccess" />
             </div>
 
             <div>
@@ -197,10 +255,7 @@
                         placeholder="Descreva brevemente o trabalho ou alguma dúvida..." data-i18n-placeholder="phNotes"></textarea>
             </div>
 
-            <!-- Erro geral de seleção -->
-            <div id="formGeneralError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-semibold text-rose-700"></div>
-
-            <!-- Resumo SEM "Sinal 25 €" -->
+            <!-- Caixa Resumo no Formulário (SEM badge "Sinal 25 €") -->
             <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
               <div class="flex items-end justify-between gap-2">
                 <div>
@@ -220,7 +275,7 @@
         </section>
       </div>
 
-      <!-- ========= ECRÃ DE CONFIRMAÇÃO (2 PASSOS PROGRESSIVOS) ========= -->
+      <!-- ========= PÁGINA 2: CONFIRMAÇÃO E PAGAMENTO ========= -->
       <div id="confirmationView" class="hidden space-y-5">
         <button type="button" id="backToEditBtn" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-900 transition">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -243,102 +298,122 @@
             </p>
             <p class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-xs font-bold text-slate-800">
               <span data-i18n="refLabel">Ref:</span>
-              <span id="confirmRef" class="font-mono text-amber-600">SAB-0000</span>
+              <span id="confirmRef" class="font-mono text-amber-600">PMB-0000</span>
             </p>
           </div>
         </div>
 
-        <!-- Cartão Passo 1: WhatsApp Disponibilidade -->
-        <div class="rounded-2xl border-2 border-emerald-200 bg-white p-4 sm:p-5 space-y-3 shadow-sm">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900" data-i18n="cStep1Title">Pedir confirmação por WhatsApp</h3>
+        <!-- Cartão 1 (Verde - Passo 1) -->
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 space-y-4">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-sm font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div class="min-w-0">
+              <h3 class="text-base font-extrabold text-slate-900 leading-snug" data-i18n="cStep1Title">Confirmar disponibilidade por WhatsApp</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed" data-i18n="cStep1Desc">
+                Envie o seu pedido para o <strong class="text-slate-800">914 176 666</strong> para confirmar se a faixa horária escolhida está disponível.
+              </p>
+            </div>
           </div>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="cStep1Desc">
-            Envie o resumo do pedido pelo WhatsApp para confirmarmos a disponibilidade e o local. Se possível, responda depois com 1–2 fotos.
-          </p>
-          <a id="waStep1Btn" href="#" target="_blank" rel="noopener noreferrer"
-             class="w-full h-12 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-sm transition">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
-            <span data-i18n="btnWaStep1">Enviar Pedido por WhatsApp (914 176 666)</span>
-          </a>
-          <button type="button" id="copySummaryBtn"
-                  class="w-full h-10 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs inline-flex items-center justify-center gap-2 transition">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-            </svg>
-            <span data-i18n="btnCopySummary">Copiar Resumo do Pedido</span>
-          </button>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a id="waStep1Btn" href="#" target="_blank" rel="noopener noreferrer"
+               class="flex-1 py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm inline-flex items-center justify-center gap-2.5 shadow-sm transition text-center leading-tight">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span data-i18n="btnWaStep1">Enviar Pedido por WhatsApp (914 176 666)</span>
+            </a>
+            <button type="button" id="copySummaryBtn"
+                    class="py-3.5 px-4 rounded-xl bg-white hover:bg-emerald-100/60 border border-emerald-300 text-emerald-900 font-bold text-sm shrink-0 transition"
+                    data-i18n="btnCopySummary">
+              Copiar Resumo do Pedido
+            </button>
+          </div>
         </div>
 
-        <!-- Cartão Passo 2: Bloqueio Progressivo + MB Way 25 € -->
-        <div id="step2Card" class="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-3 opacity-60 pointer-events-none transition-all duration-300">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span id="step2BadgeNum" class="w-6 h-6 rounded-full bg-slate-400 text-white text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900" data-i18n="cStep2Title">Sinal de Reserva · MB Way (25 €)</h3>
-            </div>
-            <span id="step2LockTag" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[10px] font-bold uppercase tracking-wide">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-              <span data-i18n="lockedTag">Bloqueado</span>
-            </span>
+        <!-- Cartão 2 (Passo 2 · MB Way com Bloqueio Progressivo) -->
+        <div id="step2Card" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-4 transition-all duration-300">
+          <!-- Banner de bloqueio -->
+          <div id="step2LockBanner" class="rounded-xl border border-amber-200 bg-amber-50 p-3 flex items-center gap-2.5 text-amber-900">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-600 shrink-0">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span class="text-xs sm:text-sm font-semibold leading-snug" data-i18n="cStep2LockBanner">Disponível após enviar o pedido por WhatsApp (Passo 1)</span>
           </div>
 
-          <p id="step2LockHint" class="text-xs text-slate-500" data-i18n="cStep2LockHint">
-            Primeiro clique no botão do Passo 1 acima para desbloquear os dados de pagamento.
-          </p>
-
-          <div class="rounded-xl bg-white border border-slate-200 p-3.5 space-y-1.5 text-sm">
-            <div class="flex items-center justify-between">
-              <span class="text-slate-500 text-xs font-medium">MB Way</span>
-              <span class="font-extrabold font-mono text-slate-900">914 176 666</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="text-slate-500 text-xs font-medium" data-i18n="depositLabel">Sinal a transferir</span>
-              <span class="font-extrabold text-amber-600">25 €</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="text-slate-500 text-xs font-medium" data-i18n="refDescLabel">Descrição / Ref.</span>
-              <span id="mbwayRef" class="font-bold font-mono text-slate-800 text-xs">SAB-0000</span>
+          <!-- Cabeçalho Passo 2 -->
+          <div class="flex items-start gap-3">
+            <span id="step2BadgeNum" class="w-7 h-7 rounded-full bg-slate-400 text-white text-sm font-extrabold flex items-center justify-center shrink-0 mt-0.5 transition-colors">2</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="step2TitleText" class="text-base font-extrabold text-slate-500 leading-snug transition-colors" data-i18n="cStep2Title">Transferir sinal de 25 €</h3>
+                <span id="step2AmountText" class="text-base font-extrabold text-slate-500 whitespace-nowrap transition-colors">25,00 €</span>
+              </div>
+              <span class="mt-2 inline-block px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[11px] font-extrabold tracking-wide uppercase">MB WAY</span>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-500 leading-snug" data-i18n="cStep2Subtitle">
+                Apenas <strong class="text-slate-700">após confirmação</strong> da hora pelo WhatsApp.
+              </p>
             </div>
           </div>
 
-          <label class="flex items-start gap-2.5 cursor-pointer select-none pt-1">
-            <input id="confirmAvailCheckbox" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-400" disabled />
-            <span class="text-xs text-slate-700 leading-snug" data-i18n="confirmAvailLabel">
+          <!-- Caixa Telemóvel MB Way -->
+          <div class="rounded-xl bg-white border border-slate-200 p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="mbwayPhoneLabel">TELEMÓVEL MB WAY</p>
+              <p class="text-base font-extrabold font-mono text-slate-900 mt-0.5">914 176 666</p>
+            </div>
+            <button type="button" id="copyMbwayPhoneBtn"
+                    class="px-3.5 py-2 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold shrink-0 transition"
+                    data-i18n="btnCopy">
+              Copiar
+            </button>
+          </div>
+
+          <!-- Caixa Referência -->
+          <div class="rounded-xl bg-white border border-slate-200 p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="refDescLabel">REFERÊNCIA</p>
+              <p id="mbwayRef" class="text-base font-extrabold font-mono text-slate-900 mt-0.5">PMB-0000</p>
+            </div>
+            <button type="button" id="copyRefBtn"
+                    class="px-3.5 py-2 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold shrink-0 transition"
+                    data-i18n="btnCopy">
+              Copiar
+            </button>
+          </div>
+
+          <!-- Checkbox de confirmação -->
+          <label id="confirmAvailLabelWrap" class="flex items-center gap-3 rounded-xl bg-white border border-slate-200 p-3.5 cursor-pointer select-none opacity-70 transition">
+            <input id="confirmAvailCheckbox" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-400 shrink-0" disabled />
+            <span class="text-xs sm:text-sm font-medium text-slate-700 leading-snug" data-i18n="confirmAvailLabel">
               Já recebi confirmação de disponibilidade por WhatsApp
             </span>
           </label>
 
+          <!-- Botão Confirmar Pagamento e Reservar -->
           <button type="button" id="waStep2Btn" disabled
-                  class="w-full h-12 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 disabled:text-slate-500 text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" />
+                  class="w-full py-3.5 px-4 rounded-xl bg-amber-100 text-amber-700/60 font-bold text-sm inline-flex items-center justify-center gap-2.5 transition cursor-not-allowed">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
             </svg>
             <span id="waStep2BtnText" data-i18n="btnConfirmPayment">Confirmar Pagamento e Reservar</span>
           </button>
         </div>
 
-        <!-- Resumo Completo -->
+        <!-- Cartão Resumo Completo -->
         <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-3 text-sm">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400" data-i18n="summaryHeading">Resumo do Pedido</h3>
           <div id="confirmSummaryBody" class="space-y-2 text-xs sm:text-sm text-slate-700"></div>
           <div class="pt-3 border-t border-slate-100 space-y-1.5 text-sm">
             <div class="flex justify-between">
-              <span class="text-slate-500" data-i18n="totalEstLabel">Total estimado</span>
+              <span class="text-slate-500" data-i18n="totalEstLabel">Total est.</span>
               <span id="confirmTotalEst" class="font-bold text-slate-900">0 €</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-amber-700 font-semibold" data-i18n="sinalRowLabel">Sinal (MB Way)</span>
+              <span class="text-amber-700 font-semibold" data-i18n="sinalRowLabel">Sinal:</span>
               <span class="font-bold text-amber-700">25 €</span>
             </div>
             <div class="flex justify-between pt-1 border-t border-slate-100">
-              <span class="text-slate-600 font-semibold" data-i18n="remainingLabel">Restante no local</span>
+              <span class="text-slate-600 font-semibold" data-i18n="remainingLabel">Restante</span>
               <span id="confirmRemaining" class="font-extrabold text-slate-900">0 €</span>
             </div>
           </div>
@@ -350,10 +425,10 @@
     <footer class="bg-slate-100 border-t border-slate-200 px-4 pt-5 pb-28 sm:pb-8 text-center space-y-3">
       <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
         <span data-i18n="footerCopy">&copy; Serviços Rápidos de Sábado &bull; Pombal</span>
-        <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-500 font-mono text-[10px] font-semibold">v3.5 · Pombal</span>
+        <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-500 font-mono text-[10px] font-semibold">v4.0 · Pombal</span>
       </div>
       <button type="button" id="openAdminBtn"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition">
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 transition">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect width="18" height="18" x="3" y="4" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
         </svg>
@@ -362,7 +437,7 @@
     </footer>
   </div>
 
-  <!-- ================= BARRA FIXA INFERIOR MOBILE (SEM "Sinal 25 €") ================= -->
+  <!-- ================= BARRA FIXA INFERIOR MOBILE (SEM badge "Sinal 25 €") ================= -->
   <div id="bottomBar" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-lg">
     <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div>
@@ -379,12 +454,40 @@
     </div>
   </div>
 
-  <!-- ================= MODAL ADMIN (PIN 0000) ================= -->
+  <!-- ================= MODAL PERSONALIZADO: VOLTAR ATRÁS ================= -->
+  <div id="backConfirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900" data-i18n="backModalTitle">Tem a certeza que quer voltar atrás?</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="backModalDesc">
+            Ao regressar para editar, pode perder dados não confirmados do passo atual.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" id="cancelBackBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 transition" data-i18n="btnStay">
+          Ficar aqui
+        </button>
+        <button type="button" id="confirmBackBtn" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-xs font-bold text-slate-950 transition" data-i18n="btnConfirmBack">
+          Sim, voltar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL ADMIN (PIN: 0000) ================= -->
   <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-slate-900">Gerir Agenda (Local)</h3>
-        <button type="button" id="closeAdminBtn" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+        <button type="button" id="closeAdminBtn" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500" aria-label="Fechar">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 6 6 18" /><path d="m6 6 12 12" />
           </svg>
@@ -393,17 +496,23 @@
 
       <!-- Ecrã PIN -->
       <div id="adminPinScreen" class="space-y-3">
-        <p class="text-xs text-slate-600">Introduza o PIN de gestão para bloquear ou desbloquear sábados e horários neste dispositivo.</p>
+        <p class="text-xs text-slate-600">Introduza o PIN de gestão para bloquear ou desbloquear sábados e ver reservas locais.</p>
         <input id="adminPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="PIN (ex.: 0000)"
                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono text-center tracking-widest focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none" />
         <p id="adminPinError" class="hidden text-xs font-semibold text-rose-600 text-center">PIN incorreto.</p>
         <button type="button" id="adminLoginBtn" class="w-full h-11 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">Entrar</button>
       </div>
 
-      <!-- Painel Agenda -->
+      <!-- Painel Agenda & Reservas -->
       <div id="adminPanelScreen" class="hidden space-y-4">
-        <p class="text-xs text-slate-500">Toque num sábado para bloquear/desbloquear o dia inteiro ou gere horários específicos abaixo.</p>
-        <div id="adminSaturdaysList" class="space-y-2"></div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Sábados</p>
+          <div id="adminSaturdaysList" class="space-y-2"></div>
+        </div>
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Reservas Confirmadas (Local)</p>
+          <div id="adminBookingsList" class="space-y-2 text-xs text-slate-600"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -417,8 +526,10 @@
       const WHATSAPP_NUMBER = '351914176666';
       const DEPOSIT_AMOUNT = 25;
       const ADMIN_PIN = '0000';
-      const STORAGE_KEY_LANG = 'sabado_lang_v3';
-      const STORAGE_KEY_BLOCKS = 'sabado_blocks_v3';
+      const STORAGE_KEY_LANG = 'sabado_lang_v4';
+      const STORAGE_KEY_BLOCKS = 'sabado_blocks_v4';
+      const STORAGE_KEY_BOOKINGS = 'sabado_bookings_v4';
+      const STORAGE_KEY_DRAFT = 'sabado_draft_v4';
 
       // ---------- ÍCONES SVG EXPLÍCITOS ----------
       const ICONS = {
@@ -443,126 +554,46 @@
         { id: 'all', icon: ICONS.all, label: { pt: 'Todos', en: 'All', fr: 'Tous', de: 'Alle' } },
         { id: 'pladur', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18M9 7v5M15 12v5"/></svg>', label: { pt: 'Pladur & Barramento', en: 'Drywall & Plaster', fr: 'Placo & Enduit', de: 'Trockenbau' } },
         { id: 'eletricidade', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>', label: { pt: 'Eletricidade', en: 'Electricity', fr: 'Électricité', de: 'Elektrik' } },
-        { id: 'canalizacao', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>', label: { pt: 'Canalização Ligeira', en: 'Light Plumbing', fr: 'Petite Plomberie', de: 'Sanitär' } },
-        { id: 'bricolage', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>', label: { pt: 'Bricolage & Reparações', en: 'DIY & Repairs', fr: 'Bricolage & Réparations', de: 'Handwerk' } },
+        { id: 'canalizacao', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>', label: { pt: 'Canalização', en: 'Plumbing', fr: 'Plomberie', de: 'Sanitär' } },
+        { id: 'bricolage', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>', label: { pt: 'Bricolage', en: 'DIY & Repairs', fr: 'Bricolage', de: 'Handwerk' } },
       ];
 
       // ---------- 19 SERVIÇOS ----------
       const SERVICES_DATA = [
-        // Pladur & Barramento (4)
-        {
-          id: 'p1', category: 'pladur', price: 35, icon: ICONS.pladur,
-          title: { pt: 'Reparação de furo em Pladur', en: 'Drywall hole repair', fr: 'Réparation de trou placo', de: 'Loch in Gipskarton reparieren' },
-          desc: { pt: 'Acabamento pronto a pintar, até 20×20 cm', en: 'Ready-to-paint finish, up to 20×20 cm', fr: 'Finition prête à peindre, jusqu’à 20×20 cm', de: 'Streichfertiges Finish, bis 20×20 cm' },
-        },
-        {
-          id: 'p2', category: 'pladur', price: 30, icon: ICONS.corner,
-          title: { pt: 'Remate / reparação de cantos e esquinas', en: 'Corner bead repair', fr: 'Réparation d’angles et arêtes', de: 'Ecken- & Kantenreparatur' },
-          desc: { pt: 'Reforço/substituição de perfil', en: 'Corner profile reinforcement/replacement', fr: 'Renfort ou remplacement de profilé', de: 'Eckprofil verstärken oder ersetzen' },
-        },
-        {
-          id: 'p3', category: 'pladur', price: 40, icon: ICONS.layers,
-          title: { pt: 'Barramento de parede/teto pequeno', en: 'Small wall/ceiling skimming', fr: 'Enduit petit mur/plafond', de: 'Kleine Wand-/Deckenspachtelung' },
-          desc: { pt: 'Fissuras ou juntas, até 2–3 m²', en: 'Cracks or joints, up to 2–3 m²', fr: 'Fissures ou joints, jusqu’à 2–3 m²', de: 'Risse oder Fugen, bis 2–3 m²' },
-        },
-        {
-          id: 'p4', category: 'pladur', price: 45, icon: ICONS.pladur,
-          title: { pt: 'Substituição de placa de Pladur danificada', en: 'Damaged drywall panel replacement', fr: 'Remplacement plaque de placo abîmée', de: 'Beschädigte Gipskartonplatte ersetzen' },
-          desc: { pt: 'Pequena área, com barramento', en: 'Small area, including jointing', fr: 'Petite surface, avec enduit', de: 'Kleine Fläche inkl. Verspachtelung' },
-        },
+        { id: 'p1', category: 'pladur', price: 35, icon: ICONS.pladur, title: { pt: 'Reparação de furo em Pladur', en: 'Drywall hole repair', fr: 'Réparation de trou placo', de: 'Loch in Gipskarton reparieren' }, desc: { pt: 'Acabamento pronto a pintar, até 20×20 cm', en: 'Ready-to-paint finish, up to 20×20 cm', fr: 'Finition prête à peindre, jusqu’à 20×20 cm', de: 'Streichfertiges Finish, bis 20×20 cm' } },
+        { id: 'p2', category: 'pladur', price: 30, icon: ICONS.corner, title: { pt: 'Remate / reparação de cantos e esquinas', en: 'Corner bead repair', fr: 'Réparation d’angles et arêtes', de: 'Ecken- & Kantenreparatur' }, desc: { pt: 'Reforço/substituição de perfil', en: 'Corner profile reinforcement/replacement', fr: 'Renfort ou remplacement de profilé', de: 'Eckprofil verstärken oder ersetzen' } },
+        { id: 'p3', category: 'pladur', price: 40, icon: ICONS.layers, title: { pt: 'Barramento de parede/teto pequeno', en: 'Small wall/ceiling skimming', fr: 'Enduit petit mur/plafond', de: 'Kleine Wand-/Deckenspachtelung' }, desc: { pt: 'Fissuras ou juntas, até 2–3 m²', en: 'Cracks or joints, up to 2–3 m²', fr: 'Fissures ou joints, jusqu’à 2–3 m²', de: 'Risse oder Fugen, bis 2–3 m²' } },
+        { id: 'p4', category: 'pladur', price: 45, icon: ICONS.pladur, title: { pt: 'Substituição de placa de Pladur danificada', en: 'Damaged drywall panel replacement', fr: 'Remplacement plaque de placo abîmée', de: 'Beschädigte Gipskartonplatte ersetzen' }, desc: { pt: 'Pequena área, com barramento', en: 'Small area, including jointing', fr: 'Petite surface, avec enduit', de: 'Kleine Fläche inkl. Verspachtelung' } },
 
-        // Eletricidade (5)
-        {
-          id: 'e1', category: 'eletricidade', price: 30, icon: ICONS.plug,
-          title: { pt: 'Substituição de tomadas ou interruptores', en: 'Socket or switch replacement', fr: 'Remplacement prises ou interrupteurs', de: 'Steckdosen/Schalter tauschen' },
-          desc: { pt: 'Até 4 un.', en: 'Up to 4 units', fr: 'Jusqu’à 4 unités', de: 'Bis zu 4 Stück' },
-        },
-        {
-          id: 'e2', category: 'eletricidade', price: 25, icon: ICONS.bulb,
-          title: { pt: 'Instalação de candeeiro ou plafon', en: 'Ceiling lamp installation', fr: 'Installation de luminaire ou plafonnier', de: 'Deckenlampe montieren' },
-          desc: { pt: 'Por unidade, no ponto existente', en: 'Per unit, on existing wiring point', fr: 'Par unité, sur point existant', de: 'Pro Stück, am vorhandenen Anschluss' },
-        },
-        {
-          id: 'e3', category: 'eletricidade', price: 30, icon: ICONS.bolt,
-          title: { pt: 'Troca de transformador ou foco LED', en: 'LED driver or spotlight replacement', fr: 'Remplacement transfo ou spot LED', de: 'LED-Trafo oder Spot wechseln' },
-          desc: { pt: 'Até 3 un.', en: 'Up to 3 units', fr: 'Jusqu’à 3 unités', de: 'Bis zu 3 Stück' },
-        },
-        {
-          id: 'e4', category: 'eletricidade', price: 35, icon: ICONS.led,
-          title: { pt: 'Instalação de fita LED simples / luz de móvel', en: 'Simple LED strip / cabinet light', fr: 'Pose ruban LED / éclairage meuble', de: 'Einfache LED-Leiste installieren' },
-          desc: { pt: 'Com ligação próxima', en: 'With nearby power point', fr: 'Avec raccordement proche', de: 'Mit nahem Stromanschluss' },
-        },
-        {
-          id: 'e5', category: 'eletricidade', price: 35, icon: ICONS.bolt,
-          title: { pt: 'Substituição de disjuntor simples ou diagnóstico rápido', en: 'Simple breaker swap or quick check', fr: 'Remplacement disjoncteur ou diagnostic', de: 'Sicherungsautomat / Kurzcheck' },
-          desc: { pt: 'Avaliação e substituição compatível', en: 'Assessment & compatible replacement', fr: 'Diagnostic et remplacement compatible', de: 'Prüfung und passender Austausch' },
-        },
+        { id: 'e1', category: 'eletricidade', price: 30, icon: ICONS.plug, title: { pt: 'Substituição de tomadas ou interruptores', en: 'Socket or switch replacement', fr: 'Remplacement prises ou interrupteurs', de: 'Steckdosen/Schalter tauschen' }, desc: { pt: 'Até 4 un.', en: 'Up to 4 units', fr: 'Jusqu’à 4 unités', de: 'Bis zu 4 Stück' } },
+        { id: 'e2', category: 'eletricidade', price: 25, icon: ICONS.bulb, title: { pt: 'Instalação de candeeiro ou plafon', en: 'Ceiling lamp installation', fr: 'Installation de luminaire ou plafonnier', de: 'Deckenlampe montieren' }, desc: { pt: 'Por unidade, no ponto existente', en: 'Per unit, on existing wiring point', fr: 'Par unité, sur point existant', de: 'Pro Stück, am vorhandenen Anschluss' } },
+        { id: 'e3', category: 'eletricidade', price: 30, icon: ICONS.bolt, title: { pt: 'Troca de transformador ou foco LED', en: 'LED driver or spotlight replacement', fr: 'Remplacement transfo ou spot LED', de: 'LED-Trafo oder Spot wechseln' }, desc: { pt: 'Até 3 un.', en: 'Up to 3 units', fr: 'Jusqu’à 3 unités', de: 'Bis zu 3 Stück' } },
+        { id: 'e4', category: 'eletricidade', price: 35, icon: ICONS.led, title: { pt: 'Instalação de fita LED simples / luz de móvel', en: 'Simple LED strip / cabinet light', fr: 'Pose ruban LED / éclairage meuble', de: 'Einfache LED-Leiste installieren' }, desc: { pt: 'Com ligação próxima', en: 'With nearby power point', fr: 'Avec raccordement proche', de: 'Mit nahem Stromanschluss' } },
+        { id: 'e5', category: 'eletricidade', price: 35, icon: ICONS.bolt, title: { pt: 'Substituição de disjuntor simples ou diagnóstico rápido', en: 'Simple breaker swap or quick check', fr: 'Remplacement disjoncteur ou diagnostic', de: 'Sicherungsautomat / Kurzcheck' }, desc: { pt: 'Avaliação e substituição compatível', en: 'Assessment & compatible replacement', fr: 'Diagnostic et remplacement compatible', de: 'Prüfung und passender Austausch' } },
 
-        // Canalização Ligeira (4)
-        {
-          id: 'c1', category: 'canalizacao', price: 35, icon: ICONS.droplet,
-          title: { pt: 'Troca de torneira', en: 'Tap / faucet replacement', fr: 'Remplacement de robinet', de: 'Wasserhahn tauschen' },
-          desc: { pt: 'Lavatório, bidé ou lava-loiça', en: 'Sink, bidet or kitchen sink', fr: 'Lavabo, bidet ou évier', de: 'Waschbecken, Bidet oder Spüle' },
-        },
-        {
-          id: 'c2', category: 'canalizacao', price: 30, icon: ICONS.pipe,
-          title: { pt: 'Substituição de sifão ou válvula de esgoto', en: 'Siphon or drain valve replacement', fr: 'Remplacement siphon ou bonde', de: 'Siphon oder Ablaufventil ersetzen' },
-          desc: { pt: 'Lavatório ou lava-loiça', en: 'Bathroom or kitchen sink', fr: 'Lavabo ou évier', de: 'Waschbecken oder Spüle' },
-        },
-        {
-          id: 'c3', category: 'canalizacao', price: 35, icon: ICONS.droplet,
-          title: { pt: 'Reparação ou troca de mecanismo de autoclismo', en: 'Cistern mechanism repair/swap', fr: 'Réparation mécanisme de chasse d’eau', de: 'Spülkasten-Mechanismus reparieren' },
-          desc: { pt: 'Interior / boia', en: 'Inner valve / float', fr: 'Intérieur / flotteur', de: 'Innenleben / Schwimmer' },
-        },
-        {
-          id: 'c4', category: 'canalizacao', price: 25, icon: ICONS.pipe,
-          title: { pt: 'Substituição de bicha, chuveiro ou mangueira de duche', en: 'Shower hose or showerhead swap', fr: 'Remplacement flexible ou pommeau', de: 'Duschschlauch / Duschkopf wechseln' },
-          desc: { pt: 'Troca rápida e vedação', en: 'Quick swap and sealing', fr: 'Remplacement rapide et étanchéité', de: 'Schneller Tausch inkl. Abdichtung' },
-        },
+        { id: 'c1', category: 'canalizacao', price: 35, icon: ICONS.droplet, title: { pt: 'Troca de torneira', en: 'Tap / faucet replacement', fr: 'Remplacement de robinet', de: 'Wasserhahn tauschen' }, desc: { pt: 'Lavatório, bidé ou lava-loiça', en: 'Sink, bidet or kitchen sink', fr: 'Lavabo, bidet ou évier', de: 'Waschbecken, Bidet oder Spüle' } },
+        { id: 'c2', category: 'canalizacao', price: 30, icon: ICONS.pipe, title: { pt: 'Substituição de sifão ou válvula de esgoto', en: 'Siphon or drain valve replacement', fr: 'Remplacement siphon ou bonde', de: 'Siphon oder Ablaufventil ersetzen' }, desc: { pt: 'Lavatório ou lava-loiça', en: 'Bathroom or kitchen sink', fr: 'Lavabo ou évier', de: 'Waschbecken oder Spüle' } },
+        { id: 'c3', category: 'canalizacao', price: 35, icon: ICONS.droplet, title: { pt: 'Reparação ou troca de mecanismo de autoclismo', en: 'Cistern mechanism repair/swap', fr: 'Réparation mécanisme de chasse d’eau', de: 'Spülkasten-Mechanismus reparieren' }, desc: { pt: 'Interior / boia', en: 'Inner valve / float', fr: 'Intérieur / flotteur', de: 'Innenleben / Schwimmer' } },
+        { id: 'c4', category: 'canalizacao', price: 25, icon: ICONS.pipe, title: { pt: 'Substituição de bicha, chuveiro ou mangueira de duche', en: 'Shower hose or showerhead swap', fr: 'Remplacement flexible ou pommeau', de: 'Duschschlauch / Duschkopf wechseln' }, desc: { pt: 'Troca rápida e vedação', en: 'Quick swap and sealing', fr: 'Remplacement rapide et étanchéité', de: 'Schneller Tausch inkl. Abdichtung' } },
 
-        // Bricolage & Reparações (6)
-        {
-          id: 'b1', category: 'bricolage', price: 45, icon: ICONS.blinds,
-          title: { pt: 'Substituição de fita de estore', en: 'Roller shutter strap replacement', fr: 'Remplacement sangle de volet', de: 'Rollladengurt wechseln' },
-          desc: { pt: 'E/ou enrolador, por estore', en: 'And/or winder, per shutter', fr: 'Et/ou enrouleur, par volet', de: 'Und/oder Gurtwickler, pro Rollladen' },
-        },
-        {
-          id: 'b2', category: 'bricolage', price: 35, icon: ICONS.key,
-          title: { pt: 'Troca de fechadura, canhão ou puxador de porta', en: 'Door lock, cylinder or handle swap', fr: 'Remplacement serrure, cylindre ou poignée', de: 'Türschloss, Zylinder oder Griff tauschen' },
-          desc: { pt: 'Substituição e ajuste final', en: 'Replacement and final adjustment', fr: 'Remplacement et réglage final', de: 'Austausch und Feinjustierung' },
-        },
-        {
-          id: 'b3', category: 'bricolage', price: 30, icon: ICONS.shelf,
-          title: { pt: 'Fixação de prateleiras, varões ou espelhos', en: 'Shelves, curtain rods or mirrors', fr: 'Fixation étagères, tringles ou miroirs', de: 'Regale, Gardinenstangen oder Spiegel' },
-          desc: { pt: 'Até 3 un.', en: 'Up to 3 units', fr: 'Jusqu’à 3 unités', de: 'Bis zu 3 Stück' },
-        },
-        {
-          id: 'b4', category: 'bricolage', price: 25, icon: ICONS.wrench,
-          title: { pt: 'Afinação de portas e dobradiças de armários/cozinha', en: 'Cabinet door & hinge alignment', fr: 'Réglage portes et charnières cuisine', de: 'Schranktüren & Scharniere justieren' },
-          desc: { pt: 'Correção de alinhamento e fecho', en: 'Alignment and closing fix', fr: 'Alignement et fermeture', de: 'Ausrichtung und Schließung' },
-        },
-        {
-          id: 'b5', category: 'bricolage', price: 35, icon: ICONS.wrench,
-          title: { pt: 'Montagem de móvel pequeno/médio', en: 'Small/medium furniture assembly', fr: 'Montage petit/moyen meuble', de: 'Kleine/mittlere Möbelmontage' },
-          desc: { pt: 'Até 1h–1h30', en: 'Up to 1h–1h30', fr: 'Jusqu’à 1h–1h30', de: 'Bis 1–1,5 Std.' },
-        },
-        {
-          id: 'b6', category: 'bricolage', price: 35, icon: ICONS.droplet,
-          title: { pt: 'Substituição de silicone sanitário', en: 'Sanitary silicone replacement', fr: 'Remplacement silicone sanitaire', de: 'Sanitärsilikon erneuern' },
-          desc: { pt: 'Banheira, duche ou bancada', en: 'Tub, shower or countertop', fr: 'Baignoire, douche ou plan de travail', de: 'Wanne, Dusche oder Arbeitsplatte' },
-        },
+        { id: 'b1', category: 'bricolage', price: 45, icon: ICONS.blinds, title: { pt: 'Substituição de fita de estore', en: 'Roller shutter strap replacement', fr: 'Remplacement sangle de volet', de: 'Rollladengurt wechseln' }, desc: { pt: 'E/ou enrolador, por estore', en: 'And/or winder, per shutter', fr: 'Et/ou enrouleur, par volet', de: 'Und/oder Gurtwickler, pro Rollladen' } },
+        { id: 'b2', category: 'bricolage', price: 35, icon: ICONS.key, title: { pt: 'Troca de fechadura, canhão ou puxador de porta', en: 'Door lock, cylinder or handle swap', fr: 'Remplacement serrure, cylindre ou poignée', de: 'Türschloss, Zylinder oder Griff tauschen' }, desc: { pt: 'Substituição e ajuste final', en: 'Replacement and final adjustment', fr: 'Remplacement et réglage final', de: 'Austausch und Feinjustierung' } },
+        { id: 'b3', category: 'bricolage', price: 30, icon: ICONS.shelf, title: { pt: 'Fixação de prateleiras, varões ou espelhos', en: 'Shelves, curtain rods or mirrors', fr: 'Fixation étagères, tringles ou miroirs', de: 'Regale, Gardinenstangen oder Spiegel' }, desc: { pt: 'Até 3 un.', en: 'Up to 3 units', fr: 'Jusqu’à 3 unités', de: 'Bis zu 3 Stück' } },
+        { id: 'b4', category: 'bricolage', price: 25, icon: ICONS.wrench, title: { pt: 'Afinação de portas e dobradiças de armários/cozinha', en: 'Cabinet door & hinge alignment', fr: 'Réglage portes et charnières cuisine', de: 'Schranktüren & Scharniere justieren' }, desc: { pt: 'Correção de alinhamento e fecho', en: 'Alignment and closing fix', fr: 'Alignement et fermeture', de: 'Ausrichtung und Schließung' } },
+        { id: 'b5', category: 'bricolage', price: 35, icon: ICONS.wrench, title: { pt: 'Montagem de móvel pequeno/médio', en: 'Small/medium furniture assembly', fr: 'Montage petit/moyen meuble', de: 'Kleine/mittlere Möbelmontage' }, desc: { pt: 'Até 1h–1h30', en: 'Up to 1h–1h30', fr: 'Jusqu’à 1h–1h30', de: 'Bis 1–1,5 Std.' } },
+        { id: 'b6', category: 'bricolage', price: 35, icon: ICONS.droplet, title: { pt: 'Substituição de silicone sanitário', en: 'Sanitary silicone replacement', fr: 'Remplacement silicone sanitaire', de: 'Sanitärsilikon erneuern' }, desc: { pt: 'Banheira, duche ou bancada', en: 'Tub, shower or countertop', fr: 'Baignoire, douche ou plan de travail', de: 'Wanne, Dusche oder Arbeitsplatte' } },
       ];
 
-      // ---------- ZONAS DE DESLOCAÇÃO ----------
+      // ---------- DESLOCAÇÃO (3 CARTÕES) ----------
       const TRAVEL_ZONES = [
-        { id: 'cidade', price: 0, title: { pt: 'Pombal cidade / raio próximo', en: 'Pombal city / nearby radius', fr: 'Pombal ville / proche', de: 'Pombal Stadt / naher Umkreis' } },
-        { id: 'concelho', price: 20, title: { pt: 'Concelho de Pombal', en: 'Pombal municipality', fr: 'Commune de Pombal', de: 'Gemeinde Pombal' } },
-        { id: 'arredores', price: 40, title: { pt: 'Arredores', en: 'Surrounding areas', fr: 'Alentours', de: 'Umgebung' } },
+        { id: 'pombal', price: 0, title: { pt: 'Pombal', en: 'Pombal', fr: 'Pombal', de: 'Pombal' }, desc: { pt: 'Cidade / raio próximo', en: 'City / nearby', fr: 'Ville / proche', de: 'Stadt / nah' } },
+        { id: 'ate25', price: 20, title: { pt: 'Até 25km', en: 'Up to 25km', fr: 'Jusqu’à 25km', de: 'Bis 25km' }, desc: { pt: 'Concelho e redor', en: 'Municipality', fr: 'Commune', de: 'Gemeinde' } },
+        { id: '25a45', price: 40, title: { pt: '25–45km', en: '25–45km', fr: '25–45km', de: '25–45km' }, desc: { pt: 'Arredores', en: 'Surrounding', fr: 'Alentours', de: 'Umgebung' } },
       ];
 
       const TIME_SLOTS = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
 
-      // ---------- TRADUÇÕES ----------
+      // ---------- TRADUÇÕES PT / EN / FR / DE ----------
       const I18N = {
         pt: {
           heroTitle: 'Serviços Rápidos de Sábado',
@@ -573,11 +604,16 @@
           toastCopied: 'Link copiado!',
           toastSummaryCopied: 'Resumo copiado!',
           step1Tag: 'Passo 1', step1Title: 'Escolha os Serviços', step1Subtitle: 'Valores de mão de obra estimados',
+          phSearch: 'Pesquisar serviço (ex.: torneira, pladur, estore, tomada)...',
+          showAll: 'Ver todos (19)', showFiltered: 'Ocultar lista',
           laborLabel: 'Mão de obra',
-          step2Tag: 'Passo 2', step2Title: 'Zona de Deslocação', step2Subtitle: 'Selecione a área onde o serviço será realizado.',
-          step3Tag: 'Passo 3', step3Title: 'Escolha o Sábado e Horário', step3Subtitle: 'Próximos 6 sábados disponíveis (08:00 às 18:00).',
+          materialTag: 'Material', materialTitle: 'Já tem o material? *', materialSubtitle: 'Os valores apresentados referem-se apenas à mão de obra.',
+          matClientTitle: 'Já tenho o material', matClientDesc: 'O técnico apenas executa o serviço.',
+          matQuoteTitle: 'Orçamentar material à parte', matQuoteDesc: 'Confirmamos o custo do material no WhatsApp.',
+          travelTag: 'Deslocação', travelTitle: 'Distância / Zona', travelSubtitle: 'Selecione a área onde o serviço será realizado.',
+          step2Tag: 'Passo 2', step2Title: 'Escolha o Sábado e Horário', step2Subtitle: 'Próximos 6 sábados disponíveis (08:00 às 18:00).',
           saturdayLabel: 'Sábado', timeLabel: 'Horário Preferencial', blocked: 'Esgotado',
-          step4Tag: 'Passo 4', step4Title: 'Os Seus Dados', step4Subtitle: 'Preencha para preparar o pedido de disponibilidade.',
+          clientTag: 'Passo 3', clientTitle: 'Os Seus Dados', clientSubtitle: 'Os seus dados ficam guardados até confirmar o pagamento.',
           labelName: 'Nome *', phName: 'O seu nome',
           labelPhone: 'Telemóvel *', phPhone: '912 345 678 ou +33...',
           labelAddress: 'Localidade / Morada *', phAddress: 'Rua, n.º e localidade (ex.: Pombal)',
@@ -585,31 +621,34 @@
           labelNotes: 'Notas (opcional)', phNotes: 'Descreva brevemente o trabalho ou alguma dúvida...',
           btnReserve: 'Reservar',
           btnBackEdit: 'Voltar e editar',
+          backModalTitle: 'Tem a certeza que quer voltar atrás?',
+          backModalDesc: 'Ao regressar para editar, pode perder dados não confirmados do passo atual.',
+          btnStay: 'Ficar aqui', btnConfirmBack: 'Sim, voltar',
           confirmTitle: 'Estamos quase!',
           confirmSubtitle: 'Siga os 2 passos abaixo para confirmar a disponibilidade e reservar o seu sábado.',
           refLabel: 'Ref:',
-          cStep1Title: 'Pedir confirmação por WhatsApp',
-          cStep1Desc: 'Envie o resumo do pedido pelo WhatsApp para confirmarmos a disponibilidade e o local. Se possível, responda depois com 1–2 fotos.',
+          cStep1Title: 'Confirmar disponibilidade por WhatsApp',
+          cStep1Desc: 'Envie o seu pedido para o <strong class="text-slate-800">914 176 666</strong> para confirmar se a faixa horária escolhida está disponível.',
           btnWaStep1: 'Enviar Pedido por WhatsApp (914 176 666)',
           btnCopySummary: 'Copiar Resumo do Pedido',
-          cStep2Title: 'Sinal de Reserva · MB Way (25 €)',
-          lockedTag: 'Bloqueado', unlockedTag: 'Desbloqueado',
-          cStep2LockHint: 'Primeiro clique no botão do Passo 1 acima para desbloquear os dados de pagamento.',
-          cStep2UnlockHint: 'Após receber confirmação por WhatsApp, transfira o sinal de 25 € por MB Way e confirme abaixo.',
-          depositLabel: 'Sinal a transferir', refDescLabel: 'Descrição / Ref.',
+          cStep2LockBanner: 'Disponível após enviar o pedido por WhatsApp (Passo 1)',
+          cStep2Title: 'Transferir sinal de 25 €',
+          cStep2Subtitle: 'Apenas <strong class="text-slate-700">após confirmação</strong> da hora pelo WhatsApp.',
+          mbwayPhoneLabel: 'TELEMÓVEL MB WAY', refDescLabel: 'REFERÊNCIA', btnCopy: 'Copiar',
           confirmAvailLabel: 'Já recebi confirmação de disponibilidade por WhatsApp',
           btnConfirmPayment: 'Confirmar Pagamento e Reservar',
           openingWa: 'A abrir o WhatsApp...',
           summaryHeading: 'Resumo do Pedido',
-          totalEstLabel: 'Total estimado', sinalRowLabel: 'Sinal (MB Way)', remainingLabel: 'Restante no local',
-          footerCopy: '© Serviços Rápidos de Sábado • Pombal',
-          btnAdmin: 'Gerir Agenda',
+          totalEstLabel: 'Total est.', sinalRowLabel: 'Sinal:', remainingLabel: 'Restante',
+          footerCopy: '© Serviços Rápidos de Sábado • Pombal', btnAdmin: 'Gerir Agenda',
           errName: 'Indique o seu nome (mín. 2 letras).',
           errPhone: 'Indique um telemóvel válido (9 dígitos começados por 9 ou +indicativo).',
           errAddress: 'Indique uma morada mais completa (mínimo 10 caracteres).',
           errServices: 'Selecione pelo menos 1 serviço para avançar.',
+          errMaterial: 'Por favor, indique se já tem o material ou se pretende orçamento à parte.',
           errSchedule: 'Escolha um sábado e um horário disponível.',
-          freeLabel: 'Grátis',
+          freeLabel: '0 €',
+          searchPrompt: 'Escreva na pesquisa acima, escolha uma categoria ou clique em "Ver todos (19)".',
         },
         en: {
           heroTitle: 'Quick Saturday Services',
@@ -620,11 +659,16 @@
           toastCopied: 'Link copied!',
           toastSummaryCopied: 'Summary copied!',
           step1Tag: 'Step 1', step1Title: 'Choose Services', step1Subtitle: 'Estimated labor prices',
+          phSearch: 'Search service (e.g. tap, drywall, shutter, socket)...',
+          showAll: 'Show all (19)', showFiltered: 'Hide list',
           laborLabel: 'Labor',
-          step2Tag: 'Step 2', step2Title: 'Travel Zone', step2Subtitle: 'Select the area where the service will take place.',
-          step3Tag: 'Step 3', step3Title: 'Choose Saturday & Time', step3Subtitle: 'Next 6 available Saturdays (08:00 to 18:00).',
+          materialTag: 'Materials', materialTitle: 'Do you already have the materials? *', materialSubtitle: 'Listed prices cover labor only.',
+          matClientTitle: 'I already have the materials', matClientDesc: 'Technician performs the work only.',
+          matQuoteTitle: 'Quote materials separately', matQuoteDesc: 'We confirm material costs on WhatsApp.',
+          travelTag: 'Travel', travelTitle: 'Distance / Zone', travelSubtitle: 'Select the area where the service will take place.',
+          step2Tag: 'Step 2', step2Title: 'Choose Saturday & Time', step2Subtitle: 'Next 6 available Saturdays (08:00 to 18:00).',
           saturdayLabel: 'Saturday', timeLabel: 'Preferred Time', blocked: 'Full',
-          step4Tag: 'Step 4', step4Title: 'Your Details', step4Subtitle: 'Fill in to prepare your availability request.',
+          clientTag: 'Step 3', clientTitle: 'Your Details', clientSubtitle: 'Your details are saved locally until payment is confirmed.',
           labelName: 'Name *', phName: 'Your name',
           labelPhone: 'Mobile Phone *', phPhone: '912 345 678 or +44...',
           labelAddress: 'Location / Address *', phAddress: 'Street, number and town (e.g. Pombal)',
@@ -632,31 +676,34 @@
           labelNotes: 'Notes (optional)', phNotes: 'Briefly describe the job or any questions...',
           btnReserve: 'Book',
           btnBackEdit: 'Back and edit',
+          backModalTitle: 'Are you sure you want to go back?',
+          backModalDesc: 'Going back to edit may lose unconfirmed data from the current step.',
+          btnStay: 'Stay here', btnConfirmBack: 'Yes, go back',
           confirmTitle: 'Almost there!',
           confirmSubtitle: 'Follow the 2 steps below to confirm availability and book your Saturday.',
           refLabel: 'Ref:',
-          cStep1Title: 'Request confirmation on WhatsApp',
-          cStep1Desc: 'Send the booking summary on WhatsApp so we can confirm availability and location. Feel free to reply with 1–2 photos.',
+          cStep1Title: 'Confirm availability on WhatsApp',
+          cStep1Desc: 'Send your request to <strong class="text-slate-800">914 176 666</strong> to confirm whether your chosen time slot is available.',
           btnWaStep1: 'Send Request via WhatsApp (914 176 666)',
-          btnCopySummary: 'Copy Booking Summary',
-          cStep2Title: 'Booking Deposit · MB Way (25 €)',
-          lockedTag: 'Locked', unlockedTag: 'Unlocked',
-          cStep2LockHint: 'First click the Step 1 button above to unlock the payment details.',
-          cStep2UnlockHint: 'After receiving WhatsApp confirmation, send the 25 € deposit via MB Way and confirm below.',
-          depositLabel: 'Deposit to transfer', refDescLabel: 'Description / Ref.',
+          btnCopySummary: 'Copy Order Summary',
+          cStep2LockBanner: 'Available after sending the WhatsApp request (Step 1)',
+          cStep2Title: 'Transfer 25 € deposit',
+          cStep2Subtitle: 'Only <strong class="text-slate-700">after confirmation</strong> via WhatsApp.',
+          mbwayPhoneLabel: 'MB WAY MOBILE', refDescLabel: 'REFERENCE', btnCopy: 'Copy',
           confirmAvailLabel: 'I have received availability confirmation on WhatsApp',
           btnConfirmPayment: 'Confirm Payment & Book',
           openingWa: 'Opening WhatsApp...',
           summaryHeading: 'Booking Summary',
-          totalEstLabel: 'Estimated total', sinalRowLabel: 'Deposit (MB Way)', remainingLabel: 'Remaining on site',
-          footerCopy: '© Quick Saturday Services • Pombal',
-          btnAdmin: 'Manage Schedule',
+          totalEstLabel: 'Est. total', sinalRowLabel: 'Deposit:', remainingLabel: 'Remaining',
+          footerCopy: '© Quick Saturday Services • Pombal', btnAdmin: 'Manage Schedule',
           errName: 'Please enter your name (min. 2 characters).',
           errPhone: 'Enter a valid mobile number (9 digits starting with 9 or +country code).',
           errAddress: 'Enter a more complete address (min. 10 characters).',
           errServices: 'Select at least 1 service to continue.',
+          errMaterial: 'Please indicate whether you already have the materials or need a separate quote.',
           errSchedule: 'Please choose an available Saturday and time slot.',
-          freeLabel: 'Free',
+          freeLabel: '0 €',
+          searchPrompt: 'Type in the search bar, pick a category, or click "Show all (19)".',
         },
         fr: {
           heroTitle: 'Services Rapides du Samedi',
@@ -667,11 +714,16 @@
           toastCopied: 'Lien copié !',
           toastSummaryCopied: 'Résumé copié !',
           step1Tag: 'Étape 1', step1Title: 'Choisissez les Services', step1Subtitle: 'Prix estimés de main-d’œuvre',
+          phSearch: 'Rechercher un service (ex. : robinet, placo, volet)...',
+          showAll: 'Tout voir (19)', showFiltered: 'Masquer la liste',
           laborLabel: 'Main-d’œuvre',
-          step2Tag: 'Étape 2', step2Title: 'Zone de Déplacement', step2Subtitle: 'Sélectionnez la zone d’intervention.',
-          step3Tag: 'Étape 3', step3Title: 'Choisissez le Samedi et l’Heure', step3Subtitle: '6 prochains samedis disponibles (08:00 à 18:00).',
+          materialTag: 'Matériel', materialTitle: 'Avez-vous déjà le matériel ? *', materialSubtitle: 'Les tarifs indiqués concernent uniquement la main-d’œuvre.',
+          matClientTitle: 'J’ai déjà le matériel', matClientDesc: 'Exécution de la prestation uniquement.',
+          matQuoteTitle: 'Devis matériel à part', matQuoteDesc: 'Confirmation du coût sur WhatsApp.',
+          travelTag: 'Déplacement', travelTitle: 'Distance / Zone', travelSubtitle: 'Sélectionnez la zone d’intervention.',
+          step2Tag: 'Étape 2', step2Title: 'Choisissez le Samedi et l’Heure', step2Subtitle: '6 prochains samedis disponibles (08:00 à 18:00).',
           saturdayLabel: 'Samedi', timeLabel: 'Horaire Préféré', blocked: 'Complet',
-          step4Tag: 'Étape 4', step4Title: 'Vos Coordonnées', step4Subtitle: 'Complétez pour préparer la demande de disponibilité.',
+          clientTag: 'Étape 3', clientTitle: 'Vos Coordonnées', clientSubtitle: 'Vos données sont conservées jusqu’à confirmation du paiement.',
           labelName: 'Nom *', phName: 'Votre nom',
           labelPhone: 'Téléphone *', phPhone: '912 345 678 ou +33...',
           labelAddress: 'Ville / Adresse *', phAddress: 'Rue, numéro et ville (ex. : Pombal)',
@@ -679,31 +731,34 @@
           labelNotes: 'Notes (optionnel)', phNotes: 'Décrivez brièvement les travaux...',
           btnReserve: 'Réserver',
           btnBackEdit: 'Retour et modifier',
+          backModalTitle: 'Voulez-vous vraiment revenir en arrière ?',
+          backModalDesc: 'Le retour peut faire perdre les données non confirmées de l’étape en cours.',
+          btnStay: 'Rester ici', btnConfirmBack: 'Oui, revenir',
           confirmTitle: 'Nous y sommes presque !',
           confirmSubtitle: 'Suivez les 2 étapes ci-dessous pour confirmer la disponibilité et réserver votre samedi.',
           refLabel: 'Réf :',
-          cStep1Title: 'Demander confirmation sur WhatsApp',
-          cStep1Desc: 'Envoyez le résumé sur WhatsApp pour confirmer la disponibilité et le lieu. Ajoutez 1 à 2 photos si possible.',
+          cStep1Title: 'Confirmer la disponibilité sur WhatsApp',
+          cStep1Desc: 'Envoyez votre demande au <strong class="text-slate-800">914 176 666</strong> pour confirmer le créneau horaire.',
           btnWaStep1: 'Envoyer la Demande sur WhatsApp (914 176 666)',
           btnCopySummary: 'Copier le Résumé',
-          cStep2Title: 'Acompte · MB Way (25 €)',
-          lockedTag: 'Verrouillé', unlockedTag: 'Déverrouillé',
-          cStep2LockHint: 'Cliquez d’abord sur le bouton de l’étape 1 ci-dessus pour déverrouiller le paiement.',
-          cStep2UnlockHint: 'Après confirmation sur WhatsApp, envoyez l’acompte de 25 € via MB Way et validez ci-dessous.',
-          depositLabel: 'Acompte à transférer', refDescLabel: 'Référence',
+          cStep2LockBanner: 'Disponible après envoi de la demande WhatsApp (Étape 1)',
+          cStep2Title: 'Transférer l’acompte de 25 €',
+          cStep2Subtitle: 'Uniquement <strong class="text-slate-700">après confirmation</strong> sur WhatsApp.',
+          mbwayPhoneLabel: 'MOBILE MB WAY', refDescLabel: 'RÉFÉRENCE', btnCopy: 'Copier',
           confirmAvailLabel: 'J’ai reçu la confirmation de disponibilité sur WhatsApp',
           btnConfirmPayment: 'Confirmer le Paiement et Réserver',
           openingWa: 'Ouverture de WhatsApp...',
           summaryHeading: 'Résumé de la Demande',
-          totalEstLabel: 'Total estimé', sinalRowLabel: 'Acompte (MB Way)', remainingLabel: 'Reste sur place',
-          footerCopy: '© Services Rapides du Samedi • Pombal',
-          btnAdmin: 'Gérer l’Agenda',
+          totalEstLabel: 'Total est.', sinalRowLabel: 'Acompte :', remainingLabel: 'Reste',
+          footerCopy: '© Services Rapides du Samedi • Pombal', btnAdmin: 'Gérer l’Agenda',
           errName: 'Veuillez indiquer votre nom (min. 2 lettres).',
           errPhone: 'Numéro invalide (9 chiffres commençant par 9 ou format +indicatif).',
           errAddress: 'Veuillez indiquer une adresse plus complète (min. 10 caractères).',
           errServices: 'Sélectionnez au moins 1 service.',
+          errMaterial: 'Veuillez indiquer si vous avez déjà le matériel ou si vous souhaitez un devis à part.',
           errSchedule: 'Choisissez un samedi et un horaire disponibles.',
-          freeLabel: 'Gratuit',
+          freeLabel: '0 €',
+          searchPrompt: 'Saisissez un mot-clé, choisissez une catégorie ou cliquez sur "Tout voir (19)".',
         },
         de: {
           heroTitle: 'Schneller Samstagsservice',
@@ -714,68 +769,162 @@
           toastCopied: 'Link kopiert!',
           toastSummaryCopied: 'Zusammenfassung kopiert!',
           step1Tag: 'Schritt 1', step1Title: 'Leistungen wählen', step1Subtitle: 'Geschätzte Arbeitskosten',
+          phSearch: 'Leistung suchen (z. B. Wasserhahn, Gipskarton, Rollladen)...',
+          showAll: 'Alle anzeigen (19)', showFiltered: 'Liste ausblenden',
           laborLabel: 'Arbeitskosten',
-          step2Tag: 'Schritt 2', step2Title: 'Anfahrtszone', step2Subtitle: 'Wählen Sie das Einsatzgebiet.',
-          step3Tag: 'Schritt 3', step3Title: 'Samstag & Uhrzeit wählen', step3Subtitle: 'Nächste 6 Samstage verfügbar (08:00–18:00).',
+          materialTag: 'Material', materialTitle: 'Haben Sie das Material bereits? *', materialSubtitle: 'Genannte Preise gelten nur für die Arbeitszeit.',
+          matClientTitle: 'Material ist vorhanden', matClientDesc: 'Nur Ausführung der Arbeit.',
+          matQuoteTitle: 'Material separat anbieten', matQuoteDesc: 'Abstimmung der Materialkosten per WhatsApp.',
+          travelTag: 'Anfahrt', travelTitle: 'Entfernung / Zone', travelSubtitle: 'Wählen Sie das Einsatzgebiet.',
+          step2Tag: 'Schritt 2', step2Title: 'Samstag & Uhrzeit wählen', step2Subtitle: 'Nächste 6 Samstage verfügbar (08:00–18:00).',
           saturdayLabel: 'Samstag', timeLabel: 'Wunschzeit', blocked: 'Belegt',
-          step4Tag: 'Schritt 4', step4Title: 'Ihre Daten', step4Subtitle: 'Ausfüllen, um die Verfügbarkeitsanfrage vorzubereiten.',
+          clientTag: 'Schritt 3', clientTitle: 'Ihre Daten', clientSubtitle: 'Ihre Daten werden bis zur Zahlungsbestätigung gespeichert.',
           labelName: 'Name *', phName: 'Ihr Name',
           labelPhone: 'Mobilnummer *', phPhone: '912 345 678 oder +49...',
-          labelAddress: 'Ort / Adresse *', phAddress: 'Straße, Hausnummer und Ort (z. B. Pombal)',
-          labelAccess: 'Zugang / Parken (optional)', phAccess: 'Z. B. 2. Stock ohne Aufzug, Türcode...',
-          labelNotes: 'Notizen (optional)', phNotes: 'Beschreiben Sie kurz die Arbeit...',
+          labelAddress: 'Ort / Adresse *', phAddress: 'Straße, Nr. und Ort (z. B. Pombal)',
+          labelAccess: 'Zugang / Parken (optional)', phAccess: 'Z. B. 2. Stock ohne Aufzug, Code...',
+          labelNotes: 'Notizen (optional)', phNotes: 'Kurzbeschreibung des Auftrags...',
           btnReserve: 'Buchen',
-          btnBackEdit: 'Zurück und ändern',
+          btnBackEdit: 'Zurück & bearbeiten',
+          backModalTitle: 'Wirklich zurückgehen?',
+          backModalDesc: 'Beim Zurückgehen können unbestätigte Daten des aktuellen Schritts verloren gehen.',
+          btnStay: 'Hier bleiben', btnConfirmBack: 'Ja, zurück',
           confirmTitle: 'Fast geschafft!',
-          confirmSubtitle: 'Folgen Sie den 2 Schritten unten, um Ihren Samstag zu reservieren.',
-          refLabel: 'Ref:',
-          cStep1Title: 'Verfügbarkeit per WhatsApp anfragen',
-          cStep1Desc: 'Senden Sie die Zusammenfassung per WhatsApp. Gerne können Sie danach 1–2 Fotos schicken.',
+          confirmSubtitle: 'Folgen Sie den 2 Schritten unten, um die Verfügbarkeit zu bestätigen.',
+          refLabel: 'Ref.:',
+          cStep1Title: 'Verfügbarkeit per WhatsApp bestätigen',
+          cStep1Desc: 'Senden Sie Ihre Anfrage an <strong class="text-slate-800">914 176 666</strong>, um das Zeitfenster zu bestätigen.',
           btnWaStep1: 'Anfrage per WhatsApp senden (914 176 666)',
           btnCopySummary: 'Zusammenfassung kopieren',
-          cStep2Title: 'Anzahlung · MB Way (25 €)',
-          lockedTag: 'Gesperrt', unlockedTag: 'Freigeschaltet',
-          cStep2LockHint: 'Klicken Sie zuerst oben auf Schritt 1, um die Zahlungsdaten freizuschalten.',
-          cStep2UnlockHint: 'Nach der WhatsApp-Bestätigung senden Sie 25 € per MB Way und bestätigen unten.',
-          depositLabel: 'Anzahlung', refDescLabel: 'Referenz',
+          cStep2LockBanner: 'Verfügbar nach Versand der WhatsApp-Anfrage (Schritt 1)',
+          cStep2Title: '25 € Anzahlung überweisen',
+          cStep2Subtitle: 'Erst <strong class="text-slate-700">nach Bestätigung</strong> per WhatsApp.',
+          mbwayPhoneLabel: 'MB WAY MOBIL', refDescLabel: 'REFERENZ', btnCopy: 'Kopieren',
           confirmAvailLabel: 'Ich habe die Verfügbarkeitsbestätigung per WhatsApp erhalten',
           btnConfirmPayment: 'Zahlung bestätigen & buchen',
           openingWa: 'WhatsApp wird geöffnet...',
-          summaryHeading: 'Zusammenfassung',
-          totalEstLabel: 'Geschätzter Gesamtpreis', sinalRowLabel: 'Anzahlung (MB Way)', remainingLabel: 'Rest vor Ort',
-          footerCopy: '© Schneller Samstagsservice • Pombal',
-          btnAdmin: 'Kalender verwalten',
-          errName: 'Bitte geben Sie Ihren Namen ein (min. 2 Zeichen).',
-          errPhone: 'Ungültige Nummer (9 Ziffern ab 9 oder +Ländercode).',
-          errAddress: 'Bitte vollständigere Adresse angeben (min. 10 Zeichen).',
+          summaryHeading: 'Anfrageübersicht',
+          totalEstLabel: 'Gesamt est.', sinalRowLabel: 'Anzahlung:', remainingLabel: 'Restbetrag',
+          footerCopy: '© Schneller Samstagsservice • Pombal', btnAdmin: 'Terminplan verwalten',
+          errName: 'Bitte Namen eingeben (mind. 2 Zeichen).',
+          errPhone: 'Gültige Mobilnummer eingeben (9 Ziffern mit 9 oder +Ländervorwahl).',
+          errAddress: 'Vollständigere Adresse eingeben (mind. 10 Zeichen).',
           errServices: 'Bitte mindestens 1 Leistung auswählen.',
-          errSchedule: 'Bitte einen freien Samstag und eine Uhrzeit wählen.',
-          freeLabel: 'Gratis',
+          errMaterial: 'Bitte geben Sie an, ob das Material vorhanden ist oder separat angeboten werden soll.',
+          errSchedule: 'Bitte Samstag und Uhrzeit wählen.',
+          freeLabel: '0 €',
+          searchPrompt: 'Suchbegriff eingeben, Kategorie wählen oder „Alle anzeigen (19)“ klicken.',
         },
       };
 
+      // ---------- UTILITÁRIOS DE ARMAZENAMENTO ----------
+      function loadBlocks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_BLOCKS);
+          const parsed = raw ? JSON.parse(raw) : null;
+          return { days: Array.isArray(parsed && parsed.days) ? parsed.days : [] };
+        } catch (_) {
+          return { days: [] };
+        }
+      }
+
+      function saveBlocks(blocks) {
+        try { localStorage.setItem(STORAGE_KEY_BLOCKS, JSON.stringify(blocks)); } catch (_) {}
+      }
+
+      function loadBookings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_BOOKINGS);
+          const parsed = raw ? JSON.parse(raw) : null;
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveBookings(list) {
+        try { localStorage.setItem(STORAGE_KEY_BOOKINGS, JSON.stringify(list)); } catch (_) {}
+      }
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_DRAFT);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function saveDraft() {
+        try {
+          const draft = {
+            selectedServices: Array.from(state.selectedServices),
+            materialOption: state.materialOption,
+            travelId: state.travelId,
+            selectedDate: state.selectedDate,
+            selectedTime: state.selectedTime,
+            name: document.getElementById('clientName').value,
+            phone: document.getElementById('clientPhone').value,
+            address: document.getElementById('clientAddress').value,
+            access: document.getElementById('clientAccess').value,
+            notes: document.getElementById('clientNotes').value,
+            bookingRef: state.bookingRef,
+            step1Clicked: state.step1Clicked,
+          };
+          localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(draft));
+        } catch (_) {}
+      }
+
+      function clearDraft() {
+        try { localStorage.removeItem(STORAGE_KEY_DRAFT); } catch (_) {}
+      }
+
       // ---------- ESTADO ----------
-      let state = {
+      const savedDraft = loadDraft();
+      const state = {
         lang: localStorage.getItem(STORAGE_KEY_LANG) || 'pt',
-        category: 'all',
-        selectedServices: new Set(),
-        travelId: 'cidade',
-        selectedDate: null,
-        selectedTime: '09:00',
-        bookingRef: '',
-        step1Clicked: false,
-        blocks: JSON.parse(localStorage.getItem(STORAGE_KEY_BLOCKS) || '{"days":[]}'),
+        category: null,
+        showAllServices: false,
+        searchQuery: '',
+        selectedServices: new Set(savedDraft && Array.isArray(savedDraft.selectedServices) ? savedDraft.selectedServices : []),
+        materialOption: (savedDraft && (savedDraft.materialOption === 'client' || savedDraft.materialOption === 'quote')) ? savedDraft.materialOption : null,
+        travelId: (savedDraft && savedDraft.travelId) || 'pombal',
+        selectedDate: (savedDraft && savedDraft.selectedDate) || null,
+        selectedTime: (savedDraft && savedDraft.selectedTime) || '09:00',
+        blocks: loadBlocks(),
+        bookings: loadBookings(),
+        bookingRef: (savedDraft && savedDraft.bookingRef) || '',
+        step1Clicked: Boolean(savedDraft && savedDraft.step1Clicked),
       };
 
-      // ---------- HELPERS ----------
-      const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.pt[key] || key;
+      function t(key) {
+        const dict = I18N[state.lang] || I18N.pt;
+        return dict[key] !== undefined ? dict[key] : (I18N.pt[key] || key);
+      }
 
       function showToast(msg) {
         const toast = document.getElementById('toast');
         document.getElementById('toastText').textContent = msg;
         toast.classList.remove('hidden');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => toast.classList.add('hidden'), 2400);
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.add('hidden'), 2200);
+      }
+
+      function copyText(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || t('toastCopied'));
+        } catch (_) {
+          showToast(text);
+        }
+        document.body.removeChild(ta);
       }
 
       function getNextSaturdays(count = 6) {
@@ -807,44 +956,39 @@
       }
 
       function updateTotalsUI() {
-        const { labor, travel, total, count } = calcTotals();
+        const { travel, total, count } = calcTotals();
         const travelText = travel > 0 ? ` + ${travel} €` : '';
         document.getElementById('summaryLabel').textContent = `${t('laborLabel')} (${count})${travelText}`;
         document.getElementById('summaryTotal').textContent = `${total} €`;
-        document.getElementById('bottomBarLabel').textContent = `${t('laborLabel')} (${count})${travel > 0 ? ` + ${travel} €` : ''}`;
+        document.getElementById('bottomBarLabel').textContent = `${t('laborLabel')} (${count})${travelText}`;
         document.getElementById('bottomBarTotal').textContent = `${total} €`;
       }
 
-      // ---------- RENDER ----------
+      function clearMaterialError() {
+        document.getElementById('errMaterial').classList.add('hidden');
+        document.getElementById('materialSection').classList.remove('ring-2', 'ring-rose-400', 'bg-rose-50/40', 'p-3');
+      }
+
       function renderLangButtons() {
         document.querySelectorAll('.lang-btn').forEach((btn) => {
           const active = btn.dataset.lang === state.lang;
           btn.className = active
-            ? 'lang-btn px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500 text-slate-950 transition-colors'
-            : 'lang-btn px-2.5 py-1 rounded-full text-xs font-bold text-slate-300 hover:text-white transition-colors';
+            ? 'lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-colors bg-amber-500 text-slate-950'
+            : 'lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-colors text-slate-300 hover:text-white';
         });
       }
 
-      function applyI18n() {
-        document.documentElement.lang = state.lang === 'pt' ? 'pt-PT' : state.lang;
-        document.querySelectorAll('[data-i18n]').forEach((el) => {
-          const key = el.dataset.i18n;
-          if (key === 'heroSubtitle') el.innerHTML = t(key);
-          else el.textContent = t(key);
+      function renderMaterialCards() {
+        document.querySelectorAll('.material-btn').forEach((btn) => {
+          const active = state.materialOption !== null && btn.dataset.material === state.materialOption;
+          const radio = btn.querySelector('.material-radio');
+          btn.className = active
+            ? 'material-btn text-left rounded-xl border border-amber-500 bg-amber-50/50 ring-1 ring-amber-400 p-3.5 transition flex items-start gap-3'
+            : 'material-btn text-left rounded-xl border border-slate-200 bg-white hover:border-slate-300 p-3.5 transition flex items-start gap-3';
+          radio.className = active
+            ? 'w-5 h-5 rounded-full border-2 border-amber-500 bg-amber-500 shrink-0 mt-0.5 material-radio'
+            : 'w-5 h-5 rounded-full border-2 border-slate-300 bg-white shrink-0 mt-0.5 material-radio';
         });
-        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-          el.placeholder = t(el.dataset.i18nPlaceholder);
-        });
-        const shareBtn = document.getElementById('shareBtn');
-        shareBtn.title = t('shareTitle');
-        shareBtn.setAttribute('aria-label', t('shareTitle'));
-        renderLangButtons();
-        renderCategories();
-        renderServices();
-        renderTravelZones();
-        renderSchedule();
-        updateTotalsUI();
-        updateStep2LockUI();
       }
 
       function renderCategories() {
@@ -869,16 +1013,78 @@
         }).join('');
         container.querySelectorAll('[data-cat]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            state.category = btn.dataset.cat;
+            const cat = btn.dataset.cat;
+            state.category = state.category === cat ? null : cat;
             renderCategories();
             renderServices();
           });
         });
       }
 
+      function renderSelectedChips() {
+        const wrap = document.getElementById('selectedServicesChips');
+        const ids = Array.from(state.selectedServices);
+        if (ids.length === 0) {
+          wrap.classList.add('hidden');
+          wrap.classList.remove('flex');
+          wrap.innerHTML = '';
+          return;
+        }
+        wrap.classList.remove('hidden');
+        wrap.classList.add('flex');
+        wrap.innerHTML = ids.map((id) => {
+          const s = SERVICES_DATA.find((x) => x.id === id);
+          if (!s) return '';
+          return `
+            <button type="button" data-remove-id="${id}"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-bold border border-amber-300 hover:bg-amber-200 transition">
+              <span>${s.title[state.lang] || s.title.pt} (${s.price} €)</span>
+              <span aria-hidden="true">&times;</span>
+            </button>
+          `;
+        }).join('');
+        wrap.querySelectorAll('[data-remove-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedServices.delete(btn.dataset.removeId);
+            saveDraft();
+            renderSelectedChips();
+            renderServices();
+            updateTotalsUI();
+          });
+        });
+      }
+
       function renderServices() {
         const container = document.getElementById('servicesList');
-        const list = state.category === 'all' ? SERVICES_DATA : SERVICES_DATA.filter((s) => s.category === state.category);
+        const toggleBtn = document.getElementById('toggleAllServicesBtn');
+        toggleBtn.textContent = state.showAllServices ? t('showFiltered') : t('showAll');
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const hasFilter = Boolean(q) || Boolean(state.category) || state.showAllServices;
+
+        if (!hasFilter) {
+          container.innerHTML = `
+            <div class="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-5 text-center text-xs sm:text-sm text-slate-500">
+              ${t('searchPrompt')}
+            </div>
+          `;
+          return;
+        }
+
+        const list = SERVICES_DATA.filter((s) => {
+          const catOk = !state.category || state.category === 'all' || s.category === state.category;
+          if (!catOk) return false;
+          if (!q) return true;
+          const title = (s.title[state.lang] || s.title.pt).toLowerCase();
+          const desc = (s.desc[state.lang] || s.desc.pt).toLowerCase();
+          return title.includes(q) || desc.includes(q) || s.category.includes(q);
+        });
+
+        if (list.length === 0) {
+          container.innerHTML = `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center text-xs text-slate-500">—</div>`;
+          return;
+        }
+
         container.innerHTML = list.map((s) => {
           const selected = state.selectedServices.has(s.id);
           return `
@@ -909,11 +1115,15 @@
             </div>
           `;
         }).join('');
+
         container.querySelectorAll('[data-service-id]').forEach((card) => {
           card.addEventListener('click', () => {
             const id = card.dataset.serviceId;
             if (state.selectedServices.has(id)) state.selectedServices.delete(id);
             else state.selectedServices.add(id);
+            document.getElementById('errServices').classList.add('hidden');
+            saveDraft();
+            renderSelectedChips();
             renderServices();
             updateTotalsUI();
           });
@@ -926,10 +1136,13 @@
           const active = state.travelId === z.id;
           return `
             <button type="button" data-zone="${z.id}"
-                    class="w-full text-left rounded-xl border p-3.5 flex items-center justify-between gap-3 transition ${
+                    class="w-full text-left rounded-xl border p-3.5 flex items-center justify-between gap-2 transition ${
                       active ? 'border-amber-500 bg-amber-50/50 ring-1 ring-amber-400' : 'border-slate-200 bg-white hover:border-slate-300'
                     }">
-              <span class="text-sm font-semibold text-slate-800">${z.title[state.lang] || z.title.pt}</span>
+              <div>
+                <p class="text-sm font-bold text-slate-900">${z.title[state.lang] || z.title.pt}</p>
+                <p class="text-[11px] text-slate-500">${z.desc[state.lang] || z.desc.pt}</p>
+              </div>
               <span class="text-sm font-extrabold ${z.price === 0 ? 'text-emerald-600' : 'text-slate-900'}">
                 ${z.price === 0 ? t('freeLabel') : `${z.price} €`}
               </span>
@@ -939,6 +1152,7 @@
         container.querySelectorAll('[data-zone]').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.travelId = btn.dataset.zone;
+            saveDraft();
             renderTravelZones();
             updateTotalsUI();
           });
@@ -947,7 +1161,7 @@
 
       function renderSchedule() {
         const sats = getNextSaturdays(6);
-        if (!state.selectedDate || !sats.some((s) => s.iso === state.selectedDate)) {
+        if (!state.selectedDate || !sats.some((s) => s.iso === state.selectedDate) || state.blocks.days.includes(state.selectedDate)) {
           const firstOpen = sats.find((s) => !state.blocks.days.includes(s.iso));
           state.selectedDate = firstOpen ? firstOpen.iso : null;
         }
@@ -972,6 +1186,8 @@
         satContainer.querySelectorAll('[data-date]:not(:disabled)').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.selectedDate = btn.dataset.date;
+            document.getElementById('errSchedule').classList.add('hidden');
+            saveDraft();
             renderSchedule();
           });
         });
@@ -991,9 +1207,74 @@
         timeContainer.querySelectorAll('[data-time]').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.selectedTime = btn.dataset.time;
+            saveDraft();
             renderSchedule();
           });
         });
+      }
+
+      function updateStep2ButtonState() {
+        const cb = document.getElementById('confirmAvailCheckbox');
+        const btn = document.getElementById('waStep2Btn');
+        const ready = state.step1Clicked && cb.checked;
+        btn.disabled = !ready;
+        btn.className = ready
+          ? 'w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-slate-950 font-bold text-sm inline-flex items-center justify-center gap-2.5 shadow-sm transition cursor-pointer'
+          : 'w-full py-3.5 px-4 rounded-xl bg-amber-100 text-amber-700/60 font-bold text-sm inline-flex items-center justify-center gap-2.5 transition cursor-not-allowed';
+      }
+
+      function updateStep2LockUI() {
+        const card = document.getElementById('step2Card');
+        const banner = document.getElementById('step2LockBanner');
+        const badge = document.getElementById('step2BadgeNum');
+        const title = document.getElementById('step2TitleText');
+        const amount = document.getElementById('step2AmountText');
+        const cbWrap = document.getElementById('confirmAvailLabelWrap');
+        const cb = document.getElementById('confirmAvailCheckbox');
+
+        if (state.step1Clicked) {
+          card.className = 'rounded-2xl border border-amber-300 bg-white p-5 space-y-4 shadow-sm transition-all duration-300';
+          banner.classList.add('hidden');
+          badge.className = 'w-7 h-7 rounded-full bg-amber-500 text-slate-950 text-sm font-extrabold flex items-center justify-center shrink-0 mt-0.5 transition-colors';
+          title.className = 'text-base font-extrabold text-slate-900 leading-snug transition-colors';
+          amount.className = 'text-base font-extrabold text-slate-900 whitespace-nowrap transition-colors';
+          cbWrap.classList.remove('opacity-70', 'pointer-events-none');
+          cb.disabled = false;
+        } else {
+          card.className = 'rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-4 transition-all duration-300';
+          banner.classList.remove('hidden');
+          badge.className = 'w-7 h-7 rounded-full bg-slate-400 text-white text-sm font-extrabold flex items-center justify-center shrink-0 mt-0.5 transition-colors';
+          title.className = 'text-base font-extrabold text-slate-500 leading-snug transition-colors';
+          amount.className = 'text-base font-extrabold text-slate-500 whitespace-nowrap transition-colors';
+          cbWrap.classList.add('opacity-70', 'pointer-events-none');
+          cb.disabled = true;
+          cb.checked = false;
+        }
+        updateStep2ButtonState();
+      }
+
+      function applyI18n() {
+        document.documentElement.lang = state.lang === 'pt' ? 'pt-PT' : state.lang;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (key === 'heroSubtitle' || key === 'cStep1Desc' || key === 'cStep2Subtitle') el.innerHTML = t(key);
+          else el.textContent = t(key);
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          el.placeholder = t(el.dataset.i18nPlaceholder);
+        });
+        const shareBtn = document.getElementById('shareBtn');
+        shareBtn.title = t('shareTitle');
+        shareBtn.setAttribute('aria-label', t('shareTitle'));
+        renderLangButtons();
+        renderMaterialCards();
+        renderCategories();
+        renderSelectedChips();
+        renderServices();
+        renderTravelZones();
+        renderSchedule();
+        updateTotalsUI();
+        updateStep2LockUI();
       }
 
       // ---------- PARTILHA ----------
@@ -1003,28 +1284,23 @@
           try {
             await navigator.share(shareData);
             return;
-          } catch (_) {
-            // Utilizador cancelou ou erro nativo -> fallback abaixo
-          }
+          } catch (_) {}
         }
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(PUBLIC_URL);
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = PUBLIC_URL;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
+            showToast(t('toastCopied'));
+            return;
           }
-          showToast(t('toastCopied'));
-        } catch (_) {
-          showToast(PUBLIC_URL);
-        }
+        } catch (_) {}
+        copyText(PUBLIC_URL, t('toastCopied'));
       }
 
-      // ---------- VALIDAÇÃO & SUBMISSÃO ----------
+      // ---------- MENSAGENS FORMATADAS ----------
+      function getMaterialText() {
+        return state.materialOption === 'client' ? t('matClientTitle') : t('matQuoteTitle');
+      }
+
       function buildStep1Message() {
         const name = document.getElementById('clientName').value.trim();
         const phone = document.getElementById('clientPhone').value.trim();
@@ -1035,111 +1311,125 @@
         const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
         const items = Array.from(state.selectedServices).map((id) => {
           const s = SERVICES_DATA.find((x) => x.id === id);
-          return s ? `- ${s.title[state.lang] || s.title.pt} (${s.price} €)` : '';
+          return s ? `• ${s.title[state.lang] || s.title.pt} — ${s.price} €` : '';
         }).filter(Boolean).join('\n');
 
         return [
-          `Ref: ${state.bookingRef}`,
-          `${t('heroTitle')}`,
-          `Cliente: ${name}`,
-          `Tel: ${phone}`,
-          `Data: ${state.selectedDate} · ${state.selectedTime}`,
-          `Morada: ${address}`,
-          `Google Maps: ${mapsUrl}`,
-          access ? `Acesso: ${access}` : '',
-          notes ? `Notas: ${notes}` : '',
-          '',
-          `Serviços:\n${items}`,
-          `Mão de obra: ${labor} € | Deslocação (${zone.title[state.lang] || zone.title.pt}): ${travel} €`,
-          `Total estimado: ${total} €`,
-          '',
-          state.lang === 'pt'
-            ? '(Se possível, responda a esta mensagem com 1–2 fotos do local/avaria.)'
-            : '(Feel free to reply with 1–2 photos if possible.)',
+          `📋 *${t('heroTitle')}*`,
+          `🔖 Ref: *${state.bookingRef}*`,
+          `────────────────────`,
+          `👤 Cliente: ${name}`,
+          `📞 Telemóvel: ${phone}`,
+          `📅 Data: *${state.selectedDate}* · *${state.selectedTime}*`,
+          `📍 Morada: ${address}`,
+          `🗺️ Maps: ${mapsUrl}`,
+          access ? `🚪 Acesso: ${access}` : '',
+          notes ? `📝 Notas: ${notes}` : '',
+          `────────────────────`,
+          `🛠️ Serviços:\n${items}`,
+          `🧱 Material: ${getMaterialText()}`,
+          `🚗 Deslocação (${zone.title[state.lang] || zone.title.pt}): ${travel} €`,
+          `💶 Mão de obra: ${labor} €`,
+          `💰 *Total estimado: ${total} €*`,
+          `────────────────────`,
+          state.lang === 'pt' ? '📷 Se possível, responda com 1–2 fotos do local.' : '📷 Feel free to reply with 1–2 photos.',
         ].filter((line) => line !== '').join('\n');
       }
 
-      function updateStep2LockUI() {
-        const card = document.getElementById('step2Card');
-        const badge = document.getElementById('step2BadgeNum');
-        const tag = document.getElementById('step2LockTag');
-        const hint = document.getElementById('step2LockHint');
-        const cb = document.getElementById('confirmAvailCheckbox');
-        const btn = document.getElementById('waStep2Btn');
-
-        if (state.step1Clicked) {
-          card.classList.remove('opacity-60', 'pointer-events-none', 'bg-slate-50', 'border-slate-200');
-          card.classList.add('bg-white', 'border-amber-300', 'shadow-sm');
-          badge.classList.replace('bg-slate-400', 'bg-amber-500');
-          badge.classList.replace('text-white', 'text-slate-950');
-          tag.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wide';
-          tag.textContent = t('unlockedTag');
-          hint.textContent = t('cStep2UnlockHint');
-          cb.disabled = false;
-          btn.disabled = !cb.checked;
-        } else {
-          card.classList.add('opacity-60', 'pointer-events-none', 'bg-slate-50', 'border-slate-200');
-          card.classList.remove('bg-white', 'border-amber-300', 'shadow-sm');
-          cb.disabled = true;
-          cb.checked = false;
-          btn.disabled = true;
-        }
+      function buildStep2Message() {
+        const name = document.getElementById('clientName').value.trim();
+        return [
+          `✅ *Confirmação de Sinal (MB Way)*`,
+          `🔖 Ref: *${state.bookingRef}*`,
+          `👤 Cliente: ${name}`,
+          `📅 Data: *${state.selectedDate}* · *${state.selectedTime}*`,
+          `💶 Sinal transferido: *25,00 €*`,
+          `🧱 Material: ${getMaterialText()}`,
+        ].join('\n');
       }
 
+      // ---------- VALIDAÇÃO & SUBMISSÃO UNIFICADA ----------
       function handleSubmit(e) {
-        e.preventDefault();
-        const generalErr = document.getElementById('formGeneralError');
-        generalErr.classList.add('hidden');
+        if (e && e.preventDefault) e.preventDefault();
 
-        if (state.selectedServices.size === 0) {
-          generalErr.textContent = t('errServices');
-          generalErr.classList.remove('hidden');
-          document.getElementById('servicesSection').scrollIntoView({ behavior: 'smooth' });
-          return;
-        }
-        if (!state.selectedDate || !state.selectedTime) {
-          generalErr.textContent = t('errSchedule');
-          generalErr.classList.remove('hidden');
-          document.getElementById('scheduleSection').scrollIntoView({ behavior: 'smooth' });
-          return;
-        }
-
-        const name = document.getElementById('clientName').value.trim();
-        const phoneRaw = document.getElementById('clientPhone').value.replace(/\s+/g, '');
-        const address = document.getElementById('clientAddress').value.trim();
-        let valid = true;
-
+        const errServices = document.getElementById('errServices');
+        const errSchedule = document.getElementById('errSchedule');
         const errName = document.getElementById('errName');
         const errPhone = document.getElementById('errPhone');
         const errAddress = document.getElementById('errAddress');
-        [errName, errPhone, errAddress].forEach((el) => el.classList.add('hidden'));
+        [errServices, errSchedule, errName, errPhone, errAddress].forEach((el) => el.classList.add('hidden'));
+        clearMaterialError();
+
+        if (state.selectedServices.size === 0) {
+          errServices.textContent = t('errServices');
+          errServices.classList.remove('hidden');
+          document.getElementById('servicesSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        if (state.materialOption !== 'client' && state.materialOption !== 'quote') {
+          const errMat = document.getElementById('errMaterial');
+          const matSection = document.getElementById('materialSection');
+          errMat.textContent = t('errMaterial');
+          errMat.classList.remove('hidden');
+          matSection.classList.add('ring-2', 'ring-rose-400', 'bg-rose-50/40', 'p-3');
+          matSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        if (!state.selectedDate || !state.selectedTime) {
+          errSchedule.textContent = t('errSchedule');
+          errSchedule.classList.remove('hidden');
+          document.getElementById('scheduleSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        const nameInput = document.getElementById('clientName');
+        const phoneInput = document.getElementById('clientPhone');
+        const addressInput = document.getElementById('clientAddress');
+        const name = nameInput.value.trim();
+        const phoneRaw = phoneInput.value.replace(/\s+/g, '');
+        const address = addressInput.value.trim();
+
+        let valid = true;
+        let firstInvalid = null;
 
         if (name.length < 2) {
           errName.textContent = t('errName');
           errName.classList.remove('hidden');
           valid = false;
+          if (!firstInvalid) firstInvalid = nameInput;
         }
         const phoneOk = /^9\d{8}$/.test(phoneRaw) || /^\+\d{9,15}$/.test(phoneRaw);
         if (!phoneOk) {
           errPhone.textContent = t('errPhone');
           errPhone.classList.remove('hidden');
           valid = false;
+          if (!firstInvalid) firstInvalid = phoneInput;
         }
         if (address.length < 10) {
           errAddress.textContent = t('errAddress');
           errAddress.classList.remove('hidden');
           valid = false;
+          if (!firstInvalid) firstInvalid = addressInput;
         }
-        if (!valid) return;
 
-        // Gerar referência e abrir ecrã de confirmação
-        state.bookingRef = `SAB-${String(Math.floor(1000 + Math.random() * 9000))}`;
-        state.step1Clicked = false;
+        if (!valid) {
+          if (firstInvalid) {
+            firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            try { firstInvalid.focus({ preventScroll: true }); } catch (_) {}
+          }
+          return;
+        }
+
+        if (!state.bookingRef) {
+          state.bookingRef = `PMB-${String(Math.floor(1000 + Math.random() * 9000))}`;
+        }
+        saveDraft();
+
         document.getElementById('confirmRef').textContent = state.bookingRef;
         document.getElementById('mbwayRef').textContent = state.bookingRef;
-
-        const msg1 = buildStep1Message();
-        document.getElementById('waStep1Btn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg1)}`;
+        document.getElementById('waStep1Btn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildStep1Message())}`;
 
         const { labor, travel, total, zone } = calcTotals();
         const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
@@ -1147,7 +1437,7 @@
           <p><strong>${name}</strong> · ${phoneRaw}</p>
           <p>${state.selectedDate} · ${state.selectedTime}</p>
           <p>${address} — <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="text-amber-600 font-semibold underline">Google Maps</a></p>
-          <p class="text-slate-500">${t('laborLabel')}: ${labor} € · ${zone.title[state.lang] || zone.title.pt}: ${travel} €</p>
+          <p class="text-slate-500">${getMaterialText()} · ${t('laborLabel')}: ${labor} € · ${zone.title[state.lang] || zone.title.pt}: ${travel} €</p>
         `;
         document.getElementById('confirmTotalEst').textContent = `${total} €`;
         document.getElementById('confirmRemaining').textContent = `${Math.max(0, total - DEPOSIT_AMOUNT)} €`;
@@ -1159,7 +1449,7 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // ---------- ADMIN MODAL ----------
+      // ---------- PAINEL ADMIN ----------
       function renderAdminPanel() {
         const list = document.getElementById('adminSaturdaysList');
         list.innerHTML = getNextSaturdays(6).map((s) => {
@@ -1187,15 +1477,39 @@
             } else {
               state.blocks.days.push(iso);
             }
-            localStorage.setItem(STORAGE_KEY_BLOCKS, JSON.stringify(state.blocks));
+            saveBlocks(state.blocks);
             renderAdminPanel();
             renderSchedule();
           });
         });
+
+        const bookingsList = document.getElementById('adminBookingsList');
+        if (state.bookings.length === 0) {
+          bookingsList.innerHTML = '<p class="text-slate-400 italic">Sem reservas confirmadas neste dispositivo.</p>';
+        } else {
+          bookingsList.innerHTML = state.bookings.map((b) => `
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900">${b.ref} · ${b.date} ${b.time}</p>
+              <p class="text-slate-600">${b.name} (${b.phone}) — ${b.total} €</p>
+            </div>
+          `).join('');
+        }
       }
 
-      // ---------- EVENTOS ----------
+      // ---------- INICIALIZAÇÃO ----------
       document.addEventListener('DOMContentLoaded', () => {
+        if (savedDraft) {
+          document.getElementById('clientName').value = savedDraft.name || '';
+          document.getElementById('clientPhone').value = savedDraft.phone || '';
+          document.getElementById('clientAddress').value = savedDraft.address || '';
+          document.getElementById('clientAccess').value = savedDraft.access || '';
+          document.getElementById('clientNotes').value = savedDraft.notes || '';
+        }
+
+        ['clientName', 'clientPhone', 'clientAddress', 'clientAccess', 'clientNotes'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', saveDraft);
+        });
+
         document.querySelectorAll('.lang-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.lang = btn.dataset.lang;
@@ -1204,13 +1518,49 @@
           });
         });
 
-        document.getElementById('shareBtn').addEventListener('click', handleShare);
-        document.getElementById('bookingForm').addEventListener('submit', handleSubmit);
-        document.getElementById('bottomBarBtn').addEventListener('click', () => {
-          document.getElementById('clientSection').scrollIntoView({ behavior: 'smooth' });
+        document.querySelectorAll('.material-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.materialOption = btn.dataset.material;
+            clearMaterialError();
+            saveDraft();
+            renderMaterialCards();
+          });
         });
 
-        document.getElementById('backToEditBtn').addEventListener('click', () => {
+        const searchInput = document.getElementById('serviceSearchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        searchInput.addEventListener('input', () => {
+          state.searchQuery = searchInput.value;
+          clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+          clearSearchBtn.classList.toggle('flex', Boolean(state.searchQuery));
+          renderServices();
+        });
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          state.searchQuery = '';
+          clearSearchBtn.classList.add('hidden');
+          clearSearchBtn.classList.remove('flex');
+          renderServices();
+        });
+
+        document.getElementById('toggleAllServicesBtn').addEventListener('click', () => {
+          state.showAllServices = !state.showAllServices;
+          renderServices();
+        });
+
+        document.getElementById('shareBtn').addEventListener('click', handleShare);
+        document.getElementById('bookingForm').addEventListener('submit', handleSubmit);
+        document.getElementById('bottomBarBtn').addEventListener('click', handleSubmit);
+
+        // Modal personalizado ao voltar atrás
+        const backModal = document.getElementById('backConfirmModal');
+        document.getElementById('backToEditBtn').addEventListener('click', () => backModal.classList.remove('hidden'));
+        document.getElementById('cancelBackBtn').addEventListener('click', () => backModal.classList.add('hidden'));
+        document.getElementById('confirmBackBtn').addEventListener('click', () => {
+          backModal.classList.add('hidden');
+          state.step1Clicked = false;
+          saveDraft();
+          updateStep2LockUI();
           document.getElementById('confirmationView').classList.add('hidden');
           document.getElementById('bookingView').classList.remove('hidden');
           document.getElementById('bottomBar').classList.remove('hidden');
@@ -1218,29 +1568,46 @@
 
         document.getElementById('waStep1Btn').addEventListener('click', () => {
           state.step1Clicked = true;
+          saveDraft();
           updateStep2LockUI();
         });
 
         document.getElementById('copySummaryBtn').addEventListener('click', () => {
-          const msg = buildStep1Message();
-          const ta = document.createElement('textarea');
-          ta.value = msg;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast(t('toastSummaryCopied'));
+          copyText(buildStep1Message(), t('toastSummaryCopied'));
         });
 
-        document.getElementById('confirmAvailCheckbox').addEventListener('change', (e) => {
-          document.getElementById('waStep2Btn').disabled = !e.target.checked;
+        document.getElementById('copyMbwayPhoneBtn').addEventListener('click', () => {
+          copyText('914 176 666', 'MB Way copiado!');
         });
+
+        document.getElementById('copyRefBtn').addEventListener('click', () => {
+          copyText(state.bookingRef || 'PMB-0000', 'Referência copiada!');
+        });
+
+        document.getElementById('confirmAvailCheckbox').addEventListener('change', updateStep2ButtonState);
 
         document.getElementById('waStep2Btn').addEventListener('click', () => {
           const btnText = document.getElementById('waStep2BtnText');
           const oldText = btnText.textContent;
           btnText.textContent = t('openingWa');
-          const msg2 = `Confirmo o pagamento do sinal de 25 € via MB Way.\nRef: ${state.bookingRef}\nData: ${state.selectedDate} · ${state.selectedTime}\nObrigado!`;
+
+          const msg2 = buildStep2Message();
+          const { total } = calcTotals();
+          if (state.selectedDate && !state.blocks.days.includes(state.selectedDate)) {
+            state.blocks.days.push(state.selectedDate);
+            saveBlocks(state.blocks);
+          }
+          state.bookings.unshift({
+            ref: state.bookingRef,
+            date: state.selectedDate,
+            time: state.selectedTime,
+            name: document.getElementById('clientName').value.trim(),
+            phone: document.getElementById('clientPhone').value.trim(),
+            total,
+          });
+          saveBookings(state.bookings);
+          clearDraft();
+
           setTimeout(() => {
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg2)}`, '_blank', 'noopener,noreferrer');
             btnText.textContent = oldText;
@@ -1248,15 +1615,15 @@
         });
 
         // Admin
-        const modal = document.getElementById('adminModal');
+        const adminModal = document.getElementById('adminModal');
         document.getElementById('openAdminBtn').addEventListener('click', () => {
           document.getElementById('adminPinInput').value = '';
           document.getElementById('adminPinError').classList.add('hidden');
           document.getElementById('adminPinScreen').classList.remove('hidden');
           document.getElementById('adminPanelScreen').classList.add('hidden');
-          modal.classList.remove('hidden');
+          adminModal.classList.remove('hidden');
         });
-        document.getElementById('closeAdminBtn').addEventListener('click', () => modal.classList.add('hidden'));
+        document.getElementById('closeAdminBtn').addEventListener('click', () => adminModal.classList.add('hidden'));
         document.getElementById('adminLoginBtn').addEventListener('click', () => {
           if (document.getElementById('adminPinInput').value === ADMIN_PIN) {
             document.getElementById('adminPinScreen').classList.add('hidden');
