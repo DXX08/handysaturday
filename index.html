@@ -262,7 +262,7 @@
   <footer class="py-6 px-4 text-center pb-24 sm:pb-8 bg-slate-100">
     <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
       <span data-i18n="footerCopy">&copy; Handy Saturday &bull; Pombal</span>
-      <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-500 font-mono text-[10px] font-semibold">v5.1 · Pombal</span>
+      <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-500 font-mono text-[10px] font-semibold">v5.2 · Pombal</span>
     </div>
   </footer>
 
@@ -318,8 +318,8 @@
       const SERVICES = [
         { id: 'pl1', cat: 'pladur', price: 35, title: { pt: 'Reparação de furo em Pladur', en: 'Drywall hole repair' }, desc: { pt: 'Acabamento pronto a pintar, até 20x20 cm', en: 'Paint-ready finish, up to 20x20 cm' } },
         { id: 'pl2', cat: 'pladur', price: 30, title: { pt: 'Remate / reparação de cantos e esquinas', en: 'Corner bead repair' }, desc: { pt: 'Reforço ou substituição de perfil', en: 'Reinforcement or profile replacement' } },
-        { id: 'pl3', cat: 'pladur', price: 45, title: { pt: 'Barramento de pequena parede', en: 'Small wall skimming' }, desc: { pt: 'Nivelamento até 2 m²', en: 'Levelling up to 2 m²' } },
-        { id: 'pl4', cat: 'pladur', price: 35, title: { pt: 'Fecho de abertura / roço', en: 'Chase / opening sealing' }, desc: { pt: 'Massa de enchimento e lixagem', en: 'Filling compound and sanding' } },
+        { id: 'pl3', cat: 'pladur', price: null, title: { pt: 'Barramento de pequena parede', en: 'Small wall skimming' }, desc: { pt: 'Nivelamento até 2 m² (tempo de secagem variável)', en: 'Levelling up to 2 m² (variable drying time)' } },
+        { id: 'pl4', cat: 'pladur', price: null, title: { pt: 'Fecho de abertura / roço', en: 'Chase / opening sealing' }, desc: { pt: 'Massa de enchimento e lixagem (depende da profundidade)', en: 'Filling compound and sanding (depth-dependent)' } },
 
         { id: 'el1', cat: 'eletricidade', price: 25, title: { pt: 'Troca de tomada ou interruptor', en: 'Socket or switch replacement' }, desc: { pt: 'Substituição por unidade existente', en: 'Direct replacement per unit' } },
         { id: 'el2', cat: 'eletricidade', price: 30, title: { pt: 'Instalação de candeeiro / aplique', en: 'Ceiling or wall lamp install' }, desc: { pt: 'Ligação em ponto elétrico existente', en: 'Connection to existing point' } },
@@ -415,7 +415,9 @@
           backModalDesc: 'Se voltar atrás agora, todos os dados preenchidos nesta reserva serão perdidos e o formulário volta a zero.',
           cancelBtn: 'Cancelar',
           confirmBackBtn: 'Sim, limpar dados',
-          toQuote: 'Sob orçamento'
+          toQuote: 'Sob orçamento',
+          onRequest: 'Sob consulta',
+          plusOnRequest: '+ sob consulta'
         },
         en: {
           heroTitle: 'Handy Saturday',
@@ -480,7 +482,9 @@
           backModalDesc: 'If you go back now, all entered booking data will be lost and the form will reset to zero.',
           cancelBtn: 'Cancel',
           confirmBackBtn: 'Yes, clear data',
-          toQuote: 'To be quoted'
+          toQuote: 'To be quoted',
+          onRequest: 'On request',
+          plusOnRequest: '+ on request'
         }
       };
 
@@ -556,9 +560,35 @@
         let total = 0;
         state.selectedServices.forEach((id) => {
           const s = SERVICES.find((x) => x.id === id);
-          if (s) total += s.price;
+          if (s && typeof s.price === 'number') total += s.price;
         });
         return total;
+      }
+
+      function hasQuotedItems() {
+        if (state.otherActive && state.otherText.trim().length > 0) return true;
+        for (const id of state.selectedServices) {
+          const s = SERVICES.find((x) => x.id === id);
+          if (s && s.price === null) return true;
+        }
+        return false;
+      }
+
+      function formatLaborDisplay() {
+        const labor = getLaborTotal();
+        const quoted = hasQuotedItems();
+        if (quoted && labor === 0) return t('onRequest');
+        if (quoted && labor > 0) return `${labor} € ${t('plusOnRequest')}`;
+        return `${labor} €`;
+      }
+
+      function formatTotalDisplay(total) {
+        const quoted = hasQuotedItems();
+        if (quoted && getLaborTotal() === 0) {
+          return `${t('onRequest')}${total > 0 ? ` (+ ${total} €)` : ''}`;
+        }
+        if (quoted) return `${total} € ${t('plusOnRequest')}`;
+        return `${total} €`;
       }
 
       function getTravelObj() {
@@ -672,14 +702,16 @@
 
         list.innerHTML = filtered.map((s) => {
           const selected = state.selectedServices.has(s.id);
+          const priceHtml = s.price === null
+            ? `<span class="text-sm font-extrabold text-amber-700">${t('onRequest')}</span>`
+            : `<span class="text-base font-extrabold text-slate-900">${s.price} €</span><span class="text-[11px] text-slate-400 font-medium">${t('laborLabel')}</span>`;
           return `
             <div class="rounded-2xl border ${selected ? 'border-2 border-slate-900 bg-white shadow-sm' : 'border-slate-200 bg-white'} p-3.5 flex items-center justify-between gap-3 transition">
               <div class="min-w-0">
                 <h3 class="text-sm font-bold text-slate-900 leading-snug">${s.title[state.lang]}</h3>
                 <p class="text-xs text-slate-500 mt-0.5">${s.desc[state.lang]}</p>
                 <div class="mt-2 flex items-baseline gap-1.5">
-                  <span class="text-base font-extrabold text-slate-900">${s.price} €</span>
-                  <span class="text-[11px] text-slate-400 font-medium">${t('laborLabel')}</span>
+                  ${priceHtml}
                 </div>
               </div>
               <button type="button" data-service="${s.id}" aria-label="${s.title[state.lang]}" class="shrink-0 w-10 h-10 rounded-xl font-extrabold text-lg flex items-center justify-center transition ${selected ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-white hover:bg-slate-800'}">
@@ -794,7 +826,7 @@
       function updateBottomBar() {
         const count = getSelectedCount();
         document.getElementById('bottomCountLabel').textContent = `${t('laborLabel')} (${count})`;
-        document.getElementById('bottomTotal').textContent = `${getLaborTotal()} €`;
+        document.getElementById('bottomTotal').textContent = formatLaborDisplay();
       }
 
       function syncInputsToState() {
@@ -965,7 +997,10 @@
         const serviceLines = [];
         state.selectedServices.forEach((id) => {
           const s = SERVICES.find((x) => x.id === id);
-          if (s) serviceLines.push(`- ${s.title[state.lang]} (${s.price} €)`);
+          if (s) {
+            const pLabel = s.price === null ? t('onRequest') : `${s.price} €`;
+            serviceLines.push(`- ${s.title[state.lang]} (${pLabel})`);
+          }
         });
         if (state.otherActive && state.otherText.trim()) {
           serviceLines.push(`- ${t('otherLabel')}: ${state.otherText.trim()} (${t('toQuote')})`);
@@ -989,13 +1024,13 @@
           ...serviceLines,
           `*${isEn ? 'Material' : 'Material'}:* ${mat ? mat.title[state.lang] : '-'}`,
           `*${isEn ? 'Travel' : 'Deslocacao'} (${travel.title[state.lang]}):* ${travel.price} €`,
-          `*${isEn ? 'Labour' : 'Mao de obra'}:* ${labor} €`,
-          `*${isEn ? 'Estimated Total' : 'Total estimado'}:* ${total} €`
+          `*${isEn ? 'Labour' : 'Mao de obra'}:* ${formatLaborDisplay()}`,
+          `*${isEn ? 'Estimated Total' : 'Total estimado'}:* ${formatTotalDisplay(total)}`
         ];
 
         if (isPaymentConfirmed) {
           lines.push(`*${isEn ? 'Deposit paid (MB Way)' : 'Sinal pago (MB Way)'}:* 25,00 €`);
-          lines.push(`*${isEn ? 'Estimated remaining' : 'Restante estimado'}:* ${remaining},00 €`);
+          lines.push(`*${isEn ? 'Estimated remaining' : 'Restante estimado'}:* ${hasQuotedItems() ? `${remaining},00 € ${t('plusOnRequest')}` : `${remaining},00 €`}`);
         }
 
         if (state.notes) {
@@ -1029,7 +1064,10 @@
         const svcItems = [];
         state.selectedServices.forEach((id) => {
           const s = SERVICES.find((x) => x.id === id);
-          if (s) svcItems.push(`<li>${s.title[state.lang]} — <strong>${s.price} €</strong></li>`);
+          if (s) {
+            const pLabel = s.price === null ? t('onRequest') : `${s.price} €`;
+            svcItems.push(`<li>${s.title[state.lang]} — <strong>${pLabel}</strong></li>`);
+          }
         });
         if (state.otherActive && state.otherText.trim()) {
           svcItems.push(`<li>${t('otherLabel')}: ${state.otherText.trim()} — <strong>${t('toQuote')}</strong></li>`);
@@ -1042,7 +1080,7 @@
           <div><strong>Material:</strong> ${mat ? mat.title[state.lang] : '-'}</div>
           <div><strong>${isEn ? 'Services' : 'Serviços'}:</strong><ul class="list-disc list-inside mt-0.5 space-y-0.5">${svcItems.join('')}</ul></div>
           <div><strong>${isEn ? 'Travel' : 'Deslocação'}:</strong> ${travel.title[state.lang]} (${travel.price} €)</div>
-          <div class="pt-1.5 border-t border-slate-200 text-sm font-extrabold text-slate-900">${isEn ? 'Estimated total' : 'Total estimado'}: ${total} €</div>
+          <div class="pt-1.5 border-t border-slate-200 text-sm font-extrabold text-slate-900">${isEn ? 'Estimated total' : 'Total estimado'}: ${formatTotalDisplay(total)}</div>
         `;
 
         updateStep2LockUI();
